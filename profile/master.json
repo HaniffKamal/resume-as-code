@@ -73,7 +73,7 @@
   "projects": [
     {
       "name": "AI Chatbot Platform: RAG & LLM Engineering, DevOps & MLOps",
-      "description": "Self-project. Production RAG chatbot grounded in a curated Markdown knowledge base, with a FastAPI backend, multi-provider LLM failover, and fully automated AWS infrastructure, CI/CD, and observability. Live at <a href='https://chatbot.haniffkamal.my'>chatbot.haniffkamal.my</a>.",
+      "description": "Self-project. Production-grade RAG chatbot grounded in a curated Markdown knowledge base, with a FastAPI backend, multi-provider LLM failover, and fully automated AWS infrastructure, CI/CD, and observability. Live demo available on request: the full stack deploys in about 5 minutes.",
       "url": "https://github.com/HaniffKamal/ai-chatbot-devops",
       "startDate": "2026",
       "highlights": [
@@ -327,6 +327,14 @@
       "city": "Melaka",
       "startDate": "2022-03",
       "endDate": "2025-07"
+    },
+    {
+      "institution": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "area": "Electronic Engineering",
+      "studyType": "Diploma in Electronic Engineering",
+      "city": "Melaka",
+      "startDate": "2019-05",
+      "endDate": "2022-01"
     }
   ],
   "awards": [

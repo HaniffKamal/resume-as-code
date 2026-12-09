@@ -4,7 +4,7 @@
     "label": "Research Officer | AI/ML Engineering & MLOps",
     "email": "haniffkamal.abd@gmail.com",
     "phone": "+6011-72216163",
-    "summary": "Computer Engineering graduate and Research Officer in AI/ML Engineering, building and evaluating deep learning models with Python and PyTorch. Fine-tuned a pretrained ASR model with LoRA to cut Malay word error rate from 17.5% to 8.1%, built large-scale datasets and reproducible evaluation pipelines, benchmarked anti-spoofing models (~99% accuracy, sub-1% EER), and deployed models behind FastAPI REST APIs with Docker on Linux.",
+    "summary": "Research Officer in AI/ML Engineering with a Computer Engineering background, building and evaluating deep learning models with Python and PyTorch. Fine-tuned a pretrained ASR model with LoRA to cut Malay word error rate from 17.5% to 8.1%, built large-scale datasets and reproducible evaluation pipelines, benchmarked anti-spoofing models (~99% accuracy, sub-1% EER), and deployed models behind FastAPI REST APIs with Docker on Linux.",
     "location": {
       "city": "Seri Kembangan",
       "region": "Selangor",
@@ -37,7 +37,6 @@
         "Validated an anti-spoofing model on 10,000 real/synthetic files: ~99% accuracy and sub-1% EER.",
         "Benchmarked five ASR systems on 749 Malay utterances; chose a configuration at ~7.4% WER and ~20x real-time.",
         "Evaluated three speaker diarization systems on 250+ recordings, reaching ~3.2% DER in-domain.",
-        "Built a config-driven benchmark suite profiling latency, real-time factor, throughput and peak VRAM.",
         "Built a 300+ h Malay speech corpus with pseudo-labeling and quality gates auto-accepting ~94% of clips.",
         "Generated 10,000 synthetic Malay audio files (~60 h) with a fault-tolerant, leakage-safe TTS pipeline.",
         "Orchestrated four ML models in one FastAPI pipeline, processing a ~6.6 s clip end to end in ~4 s.",
@@ -62,7 +61,7 @@
   "projects": [
     {
       "name": "AI Chatbot Platform: RAG & LLM Engineering, MLOps",
-      "description": "Self-project. Live at <a href='https://chatbot.haniffkamal.my'>chatbot.haniffkamal.my</a>.",
+      "description": "Self-project. Live demo available on request (full stack deploys in about 5 minutes).",
       "url": "https://github.com/HaniffKamal/ai-chatbot-devops",
       "startDate": "2026",
       "highlights": [
@@ -164,12 +163,10 @@
       ]
     },
     {
-      "name": "Soft Skills",
+      "name": "Languages",
       "keywords": [
-        "Problem-Solving",
-        "Critical Thinking",
-        "Technical Documentation",
-        "Cross-Functional Teamwork"
+        "Malay (Native)",
+        "English (Fluent)"
       ]
     }
   ],
@@ -181,6 +178,14 @@
       "city": "Melaka",
       "startDate": "2022-03",
       "endDate": "2025-07"
+    },
+    {
+      "institution": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "area": "Electronic Engineering",
+      "studyType": "Diploma in Electronic Engineering",
+      "city": "Melaka",
+      "startDate": "2019-05",
+      "endDate": "2022-01"
     }
   ],
   "certificates": [
@@ -211,16 +216,6 @@
       "date": "2024-06",
       "awarder": "Universiti Teknikal Malaysia Melaka (UTeM)",
       "summary": "For IQRA - Intelligent Quranic Recitation System (Integrated Design Project)."
-    }
-  ],
-  "languages": [
-    {
-      "language": "Malay",
-      "fluency": "Native"
-    },
-    {
-      "language": "English",
-      "fluency": "Fluent"
     }
   ]
 }
