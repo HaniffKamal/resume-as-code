@@ -13,7 +13,8 @@ scripts still pass `--theme jsonresume-theme-engineering` unchanged.
 - The contact line also shows `basics.profiles[].url` (e.g. GitHub, LinkedIn).
 - Year-only dates such as `"2026"` print as `2026`, not `Jan 2026`.
 - A project with only a `startDate` shows that single date rather than
-  "— Present".
+  "— Present"; a project with only an `endDate` shows just its completion
+  date (e.g. `Dec 2026`).
 
 Everything else (layout, CSS, existing sections) is unchanged. Each new section
 renders only when its array is non-empty, so resumes without those fields look

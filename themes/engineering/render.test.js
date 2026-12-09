@@ -39,6 +39,13 @@ test("a project with only a year-only startDate shows that year, not 'Jan' or 'P
   assert.doesNotMatch(projects, /Jan 2026|Present/)
 })
 
+test("a project with only an endDate shows just that completion date", () => {
+  const html = render({ ...base, projects: [{ name: "P", endDate: "2026-12" }] })
+  const projects = html.slice(html.indexOf('<section id="projects">'))
+  assert.match(projects, /<div class="date">\s*Dec 2026\s*<\/div>/)
+  assert.doesNotMatch(projects, /Present|—/)
+})
+
 test("renders certificates with issuer and month-year date", () => {
   const html = render({
     ...base,

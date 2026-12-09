@@ -10,6 +10,12 @@
                 {{formatDate startDate}}{{#if endDate}} — {{formatDate endDate}}{{/if}}
             </div>
         </div>
+        {{else if endDate}}
+        <div class="item-details">
+            <div class="date">
+                {{formatDate endDate}}
+            </div>
+        </div>
         {{/if}}
         <div class="clearfix"></div>
 

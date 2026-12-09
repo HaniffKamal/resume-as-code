@@ -34,7 +34,9 @@ is accepted by the schema but does NOT appear on the page.
 
 Strings in `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`. Omit `endDate` for current roles.
 A year-only date prints as just the year. A project with only a `startDate`
-shows that single date (work entries without `endDate` show "— Present").
+shows that single date (work entries without `endDate` show "— Present"). A
+project with only an `endDate` shows just its completion date: use this when
+the start month is unknown, rather than inventing a `startDate`.
 
 ## HTML in text fields
 
