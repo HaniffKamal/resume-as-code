@@ -75,6 +75,12 @@ test("renders languages and profile links", () => {
   assert.match(html, /<a href="https:\/\/github\.com\/ada">github\.com\/ada<\/a>/)
 })
 
+test("justifies the summary on wide screens and print only, without auto-hyphenation", () => {
+  const html = render(base)
+  assert.match(html, /@media screen and \(min-width: 600px\), print \{\s*#basics \.summary p \{\s*text-align: justify;/)
+  assert.doesNotMatch(html, /hyphens:\s*auto/)
+})
+
 test("omits the new sections when their arrays are missing or empty", () => {
   const html = render({ ...base, projects: [], certificates: [] })
   assert.doesNotMatch(html, /<h2>(Projects|Certifications|Languages)<\/h2>/)

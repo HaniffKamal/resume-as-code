@@ -86,6 +86,15 @@ a {
     text-align: center;
 }
 
+/* summary: justified on wide screens and in print; left-aligned on phones,
+   where narrow lines would open wide gaps between words. No auto-hyphenation,
+   so ATS text extraction sees whole words. */
+@media screen and (min-width: 600px), print {
+    #basics .summary p {
+        text-align: justify;
+    }
+}
+
 /* projects */
 #projects .summary p {
     margin: 2px 0;
