@@ -122,7 +122,8 @@
         "Prometheus",
         "Grafana",
         "Cloudflare"
-      ]
+      ],
+      "endDate": "2026-12"
     },
     {
       "name": "Security Operation Labs | Splunk & TryHackMe - SOC Level 1",
