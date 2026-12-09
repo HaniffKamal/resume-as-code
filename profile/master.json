@@ -4,7 +4,7 @@
     "label": "Research Officer | AI Engineering, MLOps & DevOps",
     "email": "haniffkamal.abd@gmail.com",
     "phone": "+6011-72216163",
-    "summary": "Research Officer specializing in AI/ML Engineering, MLOps, DevOps, and Cloud Infrastructure, building on-premise speech and language systems with pretrained models, local LLMs, and FastAPI. Experience spans fine-tuning a pretrained ASR model for Malay speech recognition with LoRA, multi-model orchestration, deterministic LLM reliability guardrails, RAG applications with grounded prompting and multi-provider failover, automated model benchmarking, large-scale audio data engineering, air-gapped GPU Docker Compose delivery on Linux, and keyless AWS CI/CD and Infrastructure as Code (IaC) automation.",
+    "summary": "Research Officer specializing in AI/ML Engineering, MLOps, DevOps, and Cloud Infrastructure, focused on model training, inference, and integration for on-premise speech and language systems built with pretrained models, local LLMs, and FastAPI. Experience spans fine-tuning a pretrained ASR model for Malay speech recognition with LoRA, multi-model orchestration, deterministic LLM reliability guardrails, RAG applications with grounded prompting and multi-provider failover, automated model benchmarking, air-gapped GPU Docker Compose delivery on Linux, and keyless AWS CI/CD and Infrastructure as Code (IaC) automation.",
     "location": {
       "city": "Seri Kembangan",
       "region": "Selangor",
@@ -29,7 +29,7 @@
       "position": "Research Officer | Speech AI, LLM Integration & Audio Forensics",
       "location": "Malaysia",
       "startDate": "2026-04",
-      "summary": "AI/ML engineer on a Malay speech-forensics research programme, responsible for the applied-AI, backend orchestration, containerised GPU packaging, data pipelines, and automated evaluation/verification harnesses around core speech and acoustic detection models. System maturity: TRL 4 (components integrated and validated in an on-premise laboratory environment); metrics reflect controlled laboratory benchmarks, not public production telemetry.",
+      "summary": "AI/ML engineer on a Malay speech-forensics research programme, responsible for model training and inference, applied-AI and LLM integration, backend orchestration, and containerised GPU packaging around core speech and acoustic detection models. System maturity: TRL 4 (components integrated and validated in an on-premise laboratory environment); metrics reflect controlled laboratory benchmarks, not public production telemetry.",
       "highlights": [
         "Fine-tuned a large pretrained ASR (speech-to-text) model on about 17 hours of Malay news speech using LoRA (Unsloth + PEFT); word error rate on the held-out test set fell from 17.5% to 8.1%, a 54% relative reduction.",
         "Found and fixed data problems inflating the fine-tuning error rate: re-aligned text that was misaligned at clip boundaries, re-split train/test by recording to stop clips from the same recording leaking across splits, and quarantined 426 clips that could not be fixed, giving an honest, leak-free evaluation set.",
@@ -50,11 +50,7 @@
         "Built a configuration-driven matrix benchmarking suite (models × datasets) with a model registry, automated GPU memory teardown between runs, per-model reports, profiling (latency, real-time factor, throughput, peak VRAM), and auto-generated leaderboards.",
         "Integrated a fine-tuned self-supervised speech model for anti-spoofing, reproducing its exact preprocessing (resampling, DC/high-pass filtering, fixed-window cropping, loudness normalization, filterbank features, temporal pooling) while preserving validation-derived threshold provenance; achieved ~99% accuracy and sub-1% EER on a 10,000-file balanced set (5,000 real / 5,000 synthetic) and ~97% accuracy with whole-audio chunked scoring.",
         "Benchmarked five ASR systems across 749 Malay utterances (~2.3 hours), reaching ~7.3% best WER, and selected an operational configuration at ~7.4% WER and ~20x real-time on ~4 GB VRAM (~2.5x faster than the PyTorch baseline).",
-        "Evaluated three speaker diarization systems across 250+ recordings in two domains, recording ~3.2% DER in-domain and quantifying degradation to ~12% DER on colloquial Malay speech.",
-        "Built a Malay broadcast-news corpus: deduplicated 15,000+ raw recordings and segmented them into 110,000+ clips (300+ hours), then applied Malay ASR pseudo-labeling and multi-metric consensus quality gates (error rate, confidence, no-speech probability, compression ratio, language probability) to auto-accept ~94% while routing edge cases to a local resumable review UI.",
-        "Built a fault-tolerant batch synthesis pipeline generating 10,000 Malay audio files (~60 hours) across two TTS engines, five cloned voices, and five text domains, with companion JSON metadata, atomic validated writes, corrupt-file purging, disk-space guards, automatic resume, and leakage-safe dataset splits.",
-        "Hardened platform reliability with 180+ automated tests (~87% statement coverage on the core platform), Ruff linting, and deterministic timestamped artifacts.",
-        "Built an end-to-end browser verification harness (Playwright + pytest) tested against a balanced 100-file multi-format benchmark (WAV/MP3/FLAC/M4A) plus invalid-input fixtures, recording ~99% platform verdict agreement, 100% specialist agreement, 100% invalid-input rejection, and a case-linked SHA-256 evidence package for technical review."
+        "Evaluated three speaker diarization systems across 250+ recordings in two domains, recording ~3.2% DER in-domain and quantifying degradation to ~12% DER on colloquial Malay speech."
       ]
     },
     {
@@ -67,6 +63,18 @@
         "Designed, developed, and launched the company's public website and backend services while assisting with core office IT infrastructure setup.",
         "Installed, configured, and tested networked CCTV and NVR surveillance systems across company premises, ensuring reliable recording, network accessibility, and operational compliance.",
         "Diagnosed and resolved hardware, software, and network connectivity issues across staff workstations, authored user guides and technical documentation, and trained non-technical staff on daily system workflows."
+      ]
+    },
+    {
+      "company": "Panasonic",
+      "position": "Internship Trainee",
+      "location": "Shah Alam, Selangor",
+      "startDate": "2021-10",
+      "endDate": "2022-01",
+      "highlights": [
+        "Assisted in maintaining and repairing HVAC production line machinery, including expanders and compressors, to ensure smooth operations while learning technical procedures under experienced technicians.",
+        "Calibrated tube expanders for condensers and evaporators, ensuring precise assembly, optimal performance and adherence to production standards, and documented measurements and adjustments for future reference.",
+        "Supported daily operations and troubleshooting by helping senior technicians with repairs and maintaining safety procedures so all work complied with factory quality assurance standards."
       ]
     }
   ],
@@ -83,7 +91,7 @@
         "Built a 3-tier LLM failover orchestrator with environment-specific priority (a hosted Groq LLM first in production, a local Ollama LLM with GPU passthrough first in development, then a safe fallback response), returning an immutable typed result contract; empty responses trigger failover so chat errors degrade gracefully instead of surfacing 500s.",
         "Served the model through an async FastAPI service with lifespan-managed httpx.AsyncClient connection pools, per-provider timeouts and health probes, Pydantic request/response contracts (1-1000 character messages; provider, context-used and degraded status reported), production startup guards that block insecure CORS configurations, and a /health check that reports degraded when the RAG index is empty, used as the CD gate.",
         "Built an iframe-embeddable chat UI rendering Markdown sanitized with marked + DOMPurify, with a live health status pill and Stop/Retry recovery, plus a ChromaDB inspector CLI with semantic query for debugging retrieval.",
-        "Covered failover, degradation, input validation, and retrieval with 23 pytest unit/integration tests (~79% coverage, builds fail below a 75% floor); GitHub Actions CI enforces Ruff lint/format checks and pushes multi-stage Docker builds to GHCR.",
+        "Built GitHub Actions CI that builds multi-stage Docker images and publishes them to GHCR.",
         "Provisioned all cloud infrastructure with 11 Terraform module blocks across 7 official AWS modules (vpc, security-group, iam-role, iam-oidc-provider, ec2-instance, lambda, eventbridge), backed by an encrypted S3 remote state with native state locking (use_lockfile = true).",
         "Separated workloads into a two-host VPC architecture (a nightly-stopped app host and an always-on monitoring host) without a NAT Gateway (~$32/mo saved) or Elastic IPs, using security-group-to-security-group rules (:8000, :9100) instead of CIDR blocks.",
         "Automated daily cost optimization with an EventBridge cron schedule triggering an IAM-scoped AWS Lambda function that stops only the app instance, paired with Makefile start/stop wrappers that poll SSM agent readiness.",
@@ -104,8 +112,6 @@
         "ONNX",
         "Ollama",
         "Groq",
-        "pytest",
-        "Ruff",
         "Docker",
         "Nginx",
         "Terraform",
@@ -185,13 +191,13 @@
       "name": "Core Expertise",
       "keywords": [
         "AI/ML Engineering",
+        "Model Training & Inference",
         "MLOps",
         "DevOps & CI/CD",
         "Observability",
         "LLM Integration & RAG",
         "Speech Recognition (ASR) & Diarization",
         "Model Evaluation",
-        "Audio Data Pipelines",
         "GPU Container Delivery",
         "Infrastructure as Code (IaC)"
       ]
@@ -228,16 +234,11 @@
         "Speaker Diarization",
         "Anti-Spoofing",
         "Self-Supervised Speech Models",
-        "Text-to-Speech (TTS)",
-        "Voice Cloning",
-        "VAD Segmentation",
-        "Pseudo-Labelling",
-        "Consensus Quality Gates",
         "FFmpeg"
       ]
     },
     {
-      "name": "Model Evaluation & QA",
+      "name": "Model Evaluation",
       "keywords": [
         "WER",
         "CER",
@@ -247,11 +248,7 @@
         "Balanced Accuracy",
         "Confusion Matrices",
         "Real-Time Factor (RTF)",
-        "Peak VRAM Profiling",
-        "Playwright E2E Browser Testing",
-        "pytest",
-        "Ruff",
-        "SHA-256 Verification Manifests"
+        "Peak VRAM Profiling"
       ]
     },
     {

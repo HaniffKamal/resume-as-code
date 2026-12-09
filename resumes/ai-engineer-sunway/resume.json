@@ -4,7 +4,7 @@
     "label": "Research Officer | AI/ML Engineering & MLOps",
     "email": "haniffkamal.abd@gmail.com",
     "phone": "+6011-72216163",
-    "summary": "Research Officer in AI/ML Engineering with a Computer Engineering background, building and evaluating deep learning models with Python and PyTorch. Fine-tuned a pretrained ASR model with LoRA to cut Malay word error rate from 17.5% to 8.1%, built large-scale datasets and reproducible evaluation pipelines, benchmarked anti-spoofing models (~99% accuracy, sub-1% EER), and deployed models behind FastAPI REST APIs with Docker on Linux.",
+    "summary": "Research Officer in AI/ML Engineering with a Computer Engineering background, focused on model training, inference and integration with Python and PyTorch. Fine-tuned a pretrained ASR model with LoRA to cut Malay word error rate from 17.5% to 8.1%, integrated anti-spoofing models (~99% accuracy, sub-1% EER), served a quantised local LLM with structured, hallucination-guarded outputs, and orchestrated four ML models behind a FastAPI REST API delivered as a GPU Docker Compose stack.",
     "location": {
       "city": "Seri Kembangan",
       "region": "Selangor",
@@ -31,18 +31,18 @@
       "startDate": "2026-04",
       "highlights": [
         "Fine-tuned a pretrained ASR model with LoRA on ~17 h of Malay speech, cutting WER from 17.5% to 8.1%.",
-        "Fixed data leakage and misaligned text: re-split by recording and quarantined 426 unfixable clips.",
+        "Fixed train/test leakage and misaligned transcripts before fine-tuning, giving an honest held-out test set.",
         "Ran a learning-rate sweep and a 10-epoch study, selecting settings by dev-set WER to save GPU time.",
-        "Built a reproducible evaluation pipeline with bootstrap 95% CIs, regression checks and beam-vs-greedy tests.",
-        "Validated an anti-spoofing model on 10,000 real/synthetic files: ~99% accuracy and sub-1% EER.",
-        "Benchmarked five ASR systems on 749 Malay utterances; chose a configuration at ~7.4% WER and ~20x real-time.",
-        "Evaluated three speaker diarization systems on 250+ recordings, reaching ~3.2% DER in-domain.",
-        "Built a 300+ h Malay speech corpus with pseudo-labeling and quality gates auto-accepting ~94% of clips.",
-        "Generated 10,000 synthetic Malay audio files (~60 h) with a fault-tolerant, leakage-safe TTS pipeline.",
-        "Orchestrated four ML models in one FastAPI pipeline, processing a ~6.6 s clip end to end in ~4 s.",
-        "Extracted fraud indicators with an on-premise LLM, keeping forensic verdicts rule-based and auditable.",
-        "Packaged GPU services into multi-stage Docker images and a five-service, air-gapped Compose stack.",
-        "Wrote 180+ automated tests (~87% coverage) and a Playwright harness with ~99% verdict agreement."
+        "Evaluated fine-tuned models with bootstrap 95% CIs, base-model regression checks and beam vs greedy decoding.",
+        "Benchmarked five ASR systems; selected one at ~7.4% WER and ~20x real-time, ~2.5x faster than PyTorch.",
+        "Integrated a fine-tuned anti-spoofing model with matched preprocessing: ~99% accuracy and sub-1% EER.",
+        "Served a 4-bit quantised local LLM via Ollama to extract intent, sentiment and fraud cues fully on-premise.",
+        "Enforced structured LLM outputs with Pydantic schemas, temperature=0, JSON repair and a few-shot fallback.",
+        "Guarded against hallucination: low-confidence transcripts never reach the LLM and verdicts stay rule-based.",
+        "Orchestrated four ML models across three services in one FastAPI pipeline: ~4 s for a ~6.6 s clip.",
+        "Chained ASR and diarization into the acoustic detector, avoiding duplicate GPU model loads.",
+        "Designed a versioned JSON response contract with per-stage latency and token-throughput telemetry.",
+        "Packaged GPU models into multi-stage CUDA Docker images and a five-service, air-gapped Compose stack."
       ]
     },
     {
@@ -56,6 +56,16 @@
         "Installed, configured and tested networked CCTV and NVR surveillance systems.",
         "Resolved hardware, software and network issues; wrote technical documentation and trained staff."
       ]
+    },
+    {
+      "company": "Panasonic",
+      "position": "Internship Trainee",
+      "location": "Shah Alam, Selangor",
+      "startDate": "2021-10",
+      "endDate": "2022-01",
+      "highlights": [
+        "Calibrated HVAC production-line tube expanders and documented measurements and adjustments."
+      ]
     }
   ],
   "projects": [
@@ -68,7 +78,7 @@
         "Built a RAG pipeline with header-aware chunking, ONNX embeddings and top-5 ChromaDB retrieval.",
         "Grounded answers with an 8-rule anti-hallucination prompt and 3-tier LLM failover (Groq, Ollama).",
         "Served it as an async FastAPI REST API with Pydantic contracts and a /health deployment gate.",
-        "Shipped through GitHub Actions CI (23 pytest tests, ~79% coverage) to non-root Docker on AWS."
+        "Deployed the stack with Docker and GitHub Actions to AWS, provisioned with Terraform and Ansible."
       ],
       "keywords": [
         "Python",
@@ -76,8 +86,9 @@
         "RAG",
         "ChromaDB",
         "ONNX",
+        "Ollama",
+        "Groq",
         "Docker",
-        "pytest",
         "GitHub Actions",
         "AWS"
       ]
@@ -88,7 +99,7 @@
       "startDate": "2024-03",
       "endDate": "2024-06",
       "highlights": [
-        "Built real-time recitation recognition on Raspberry Pi with Speech-to-Text APIs and audio preprocessing."
+        "Built real-time recitation recognition on Raspberry Pi; won the UTeM Entrepreneurship Award."
       ]
     },
     {
@@ -103,62 +114,60 @@
   ],
   "skills": [
     {
-      "name": "AI/ML & Deep Learning",
+      "name": "Model Training",
       "keywords": [
-        "Python",
         "PyTorch",
         "Hugging Face Transformers",
         "PEFT/LoRA",
         "Unsloth",
         "Torchaudio",
-        "ASR Fine-Tuning"
+        "ASR Fine-Tuning",
+        "Hyperparameter Tuning"
       ]
     },
     {
-      "name": "Model Evaluation",
+      "name": "Inference & Evaluation",
       "keywords": [
+        "CTranslate2",
+        "Quantised LLMs",
+        "CUDA GPUs",
+        "Beam Search",
         "WER",
-        "CER",
-        "DER",
         "EER",
-        "ROC-AUC",
-        "Balanced Accuracy",
-        "Confusion Matrices",
-        "RTF",
+        "Real-Time Factor",
         "VRAM Profiling"
       ]
     },
     {
-      "name": "Data Engineering",
+      "name": "LLM Engineering",
       "keywords": [
-        "Pseudo-Labelling",
-        "Consensus Quality Gates",
-        "Synthetic Data (TTS)",
-        "Leakage-Safe Splits",
-        "FFmpeg"
-      ]
-    },
-    {
-      "name": "APIs & LLMs",
-      "keywords": [
-        "FastAPI (REST/OpenAPI)",
-        "Pydantic",
         "Ollama",
         "RAG",
         "ChromaDB",
-        "ONNX Embeddings"
+        "ONNX Embeddings",
+        "Structured Outputs",
+        "Prompt Grounding",
+        "LLM Failover"
       ]
     },
     {
-      "name": "MLOps & DevOps",
+      "name": "APIs & Integration",
+      "keywords": [
+        "Python",
+        "FastAPI (REST/OpenAPI)",
+        "Pydantic",
+        "httpx",
+        "Multi-Model Orchestration"
+      ]
+    },
+    {
+      "name": "MLOps & Deployment",
       "keywords": [
         "Linux",
         "Git",
         "Docker",
-        "Docker Compose",
+        "Docker Compose (GPU)",
         "GitHub Actions",
-        "pytest",
-        "Playwright",
         "Bash"
       ]
     },
@@ -208,14 +217,6 @@
       "name": "Certificate of Completion – Certified in Cybersecurity (CC) Training",
       "issuer": "ISC2",
       "date": "2025-11"
-    }
-  ],
-  "awards": [
-    {
-      "title": "UTeM Entrepreneurship Award",
-      "date": "2024-06",
-      "awarder": "Universiti Teknikal Malaysia Melaka (UTeM)",
-      "summary": "For IQRA - Intelligent Quranic Recitation System (Integrated Design Project)."
     }
   ]
 }
