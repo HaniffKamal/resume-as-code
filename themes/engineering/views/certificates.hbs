@@ -1,0 +1,12 @@
+{{#if resume.certificates.length}}
+<section id="certificates">
+    <h2>Certifications</h2>
+    <ul class="item">
+        {{#each resume.certificates}}
+        <li>
+            <strong>{{#if url}}<a href="{{url}}">{{name}}</a>{{else}}{{name}}{{/if}}</strong>{{#if issuer}}, {{issuer}}{{/if}}{{#if date}} ({{formatDate date}}){{/if}}
+        </li>
+        {{/each}}
+    </ul>
+</section>
+{{/if}}

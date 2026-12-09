@@ -1,0 +1,40 @@
+{{#if resume.projects.length}}
+<section id="projects">
+    <h2>Projects</h2>
+    {{#each resume.projects}}
+    <div class="item">
+        {{> item-header title=name subtitle=entity }}
+        {{#if startDate}}
+        <div class="item-details">
+            <div class="date">
+                {{formatDate startDate}}{{#if endDate}} — {{formatDate endDate}}{{/if}}
+            </div>
+        </div>
+        {{/if}}
+        <div class="clearfix"></div>
+
+        {{#if description}}
+        <div class="summary">
+            <p>{{{description}}}</p>
+        </div>
+        {{/if}}
+
+        {{#if url}}
+        <div class="project-meta">{{wrapURL url}}</div>
+        {{/if}}
+
+        {{#if highlights.length}}
+        <ul class="highlights">
+            {{#each highlights}}
+            <li>{{{.}}}</li>
+            {{/each}}
+        </ul>
+        {{/if}}
+
+        {{#if keywords.length}}
+        <div class="project-meta"><em>Tech:</em> {{#each keywords}}{{.}}{{#unless @last}}, {{/unless}}{{/each}}</div>
+        {{/if}}
+    </div>
+    {{/each}}
+</section>
+{{/if}}

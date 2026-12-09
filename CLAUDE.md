@@ -34,6 +34,10 @@ and must not change the build/deploy pipeline.
 - `schema/resume.schema.json` — validation schema (lenient; accepts legacy
   `company`/`website` and modern `name`/`url`).
 - `scripts/validate.mjs` + `scripts/lib/` — validator (run `npm run validate`).
+- `themes/engineering/` — the theme every resume renders with: a local fork of
+  `jsonresume-theme-engineering` that adds Projects, Certifications, Languages
+  and profile links. Wired in via `package.json` (`file:themes/engineering`).
+  It is part of the publish pipeline, so change it only on purpose.
 - `scripts/build-resume.sh`, `scripts/deploy-resume.sh`,
   `scripts/delete-repo.sh`, `.github/workflows/ci.yml` — the publish pipeline.
   Do not modify when working on authoring features.

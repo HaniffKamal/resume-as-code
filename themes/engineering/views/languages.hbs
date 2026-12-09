@@ -1,0 +1,8 @@
+{{#if resume.languages.length}}
+<section id="languages">
+    <h2>Languages</h2>
+    <ul class="item">
+        <li>{{#each resume.languages}}<strong>{{language}}</strong>{{#if fluency}} ({{fluency}}){{/if}}{{#unless @last}}, {{/unless}}{{/each}}</li>
+    </ul>
+</section>
+{{/if}}
