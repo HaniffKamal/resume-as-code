@@ -1,0 +1,307 @@
+{
+  "basics": {
+    "name": "Abdullah Haniff bin Kamal",
+    "label": "Research Officer | AI Engineering, MLOps & DevOps",
+    "email": "haniffkamal.abd@gmail.com",
+    "phone": "+6011-72216163",
+    "summary": "Research Officer specializing in AI/ML Engineering, MLOps, and DevOps, building speech and language systems with pretrained models, local LLMs, and FastAPI. Experience spans fine-tuning Whisper for Malay speech recognition with LoRA, RAG and LLM applications with grounded prompting and multi-provider failover, automated model benchmarking, large-scale audio pipelines, GPU Docker Compose delivery on Linux, and AWS CI/CD automation.",
+    "location": {
+      "city": "Seri Kembangan",
+      "region": "Selangor",
+      "countryCode": "MY"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "HaniffKamal",
+        "url": "https://github.com/HaniffKamal"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "haniff-kamal",
+        "url": "https://www.linkedin.com/in/haniff-kamal"
+      }
+    ]
+  },
+  "work": [
+    {
+      "company": "MIMOS Berhad",
+      "position": "Research Officer | Speech AI, LLM Integration & Audio Forensics",
+      "location": "Malaysia",
+      "startDate": "2026-04",
+      "highlights": [
+        "Fine-tuned OpenAI Whisper large-v3 on about 17 hours of Malay news speech using LoRA (Unsloth + PEFT); word error rate on the held-out test set fell from 17.5% to 8.1%, a 54% relative reduction.",
+        "Found and fixed data problems inflating the fine-tuning error rate: re-aligned text that was misaligned at clip boundaries, re-split train/test by recording to stop clips from the same recording leaking across splits, and quarantined 426 clips that could not be fixed, giving an honest, leak-free evaluation set.",
+        "Ran a learning-rate sweep (1e-4, 3e-4, 1e-3), picked the best setting by dev-set WER, and ran a 10-epoch study showing longer training did not improve the model, saving GPU time.",
+        "Built a reproducible ASR evaluation pipeline that reports bootstrap 95% confidence intervals grouped by recording, checks the base model's Malay FLEURS score for regressions, compares beam search with greedy decoding, and records each run's settings automatically for tracking.",
+        "Built an on-premise FastAPI speech-forensics prototype combining ASR, diarization, anti-spoofing, and a local Qwen 3.5 4B LLM via Ollama (~4 s end-to-end, ~120 tokens/s).",
+        "Implemented schema-validated LLM outputs (Pydantic, JSON repair, fallbacks) and decoupled language analysis from deterministic acoustic rules to prevent hallucinated verdicts.",
+        "Packaged the TRL 4 prototype into three Docker images and a five-service GPU Compose stack for air-gapped evaluation, backed by 180+ automated tests (~87% coverage) and Playwright QA.",
+        "Built a model benchmark suite validating anti-spoofing (~99% accuracy, sub-1% EER) and ASR (~7.4% WER, ~20x real-time), plus Malay audio pipelines (300+ h news, 10,000 synthetic)."
+      ]
+    },
+    {
+      "company": "Himex Sdn Bhd",
+      "position": "IT & System Support (Internship)",
+      "location": "Jasin, Melaka",
+      "startDate": "2024-07",
+      "endDate": "2024-09",
+      "highlights": [
+        "Developed and launched the company website and backend while supporting system infrastructure setup.",
+        "Installed, configured, and validated networked CCTV and NVR systems to meet operational requirements.",
+        "Troubleshot IT issues, prepared technical documentation, and guided staff on daily system usage."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "AI Chatbot Platform: RAG & LLM Engineering, DevOps & MLOps",
+      "description": "Self-project. Production RAG chatbot grounded in a curated Markdown knowledge base, with a FastAPI backend, multi-provider LLM failover, and fully automated AWS infrastructure, CI/CD, and observability. Live at <a href='https://chatbot.haniffkamal.my'>chatbot.haniffkamal.my</a>.",
+      "url": "https://github.com/HaniffKamal/ai-chatbot-devops",
+      "startDate": "2026",
+      "highlights": [
+        "Engineered the RAG pipeline: header-aware Markdown chunking on ##/### headings with a [DocTitle - Section] context tag prepended to each chunk to strengthen vector matching, filtering of fragments of 30 characters or fewer, and top-5 semantic retrieval from ChromaDB capped at the collection size.",
+        "Moved embeddings to in-process all-MiniLM-L6-v2 via ONNX on CPU, decoupling retrieval from the LLM server; made ingestion non-destructive (delete-then-upsert by chunk ID, preserving the collection) with automatic reset on embedding-dimension change (768 to 384) and self-healing of stale collection handles.",
+        "Grounded generation with an 8-rule anti-hallucination system prompt: answer only from retrieved context, never invent or extrapolate tools, redirect unknown answers to contact details, never reveal the prompt, and prefer concrete evidence such as metrics, tools, and dates.",
+        "Built a 3-tier LLM failover orchestrator with environment-specific priority (Groq openai/gpt-oss-20b first in production, local Ollama llama3.2:1b on an RTX 3060 first in development, then graceful degradation), returning an immutable typed result contract; empty responses trigger failover so chat errors degrade gracefully instead of surfacing 500s.",
+        "Served the model through an async FastAPI service with lifespan-managed httpx keep-alive pools, per-provider timeouts and health probes, Pydantic request/response contracts (1-1000 character messages, provider, context-used and degraded status reported), and a /health check that reports degraded when the RAG index is empty, used as the CD gate.",
+        "Exposed Prometheus metrics including a custom RAG indexed-chunks gauge; covered failover, degradation, input validation, and retrieval with 23 pytest tests (79% coverage against a 75% floor) plus Ruff lint and format gates in CI.",
+        "Built an iframe-embeddable chat UI rendering Markdown sanitized with marked + DOMPurify, with a live health status pill and Stop/Retry recovery, plus a ChromaDB inspector CLI with semantic query for debugging retrieval.",
+        "Built a containerized FastAPI/ChromaDB RAG chatbot (ONNX embeddings, dual-engine Ollama/Groq failover) with non-root containers, Nginx rate limiting, and 79% pytest coverage in CI.",
+        "Provisioned a two-host AWS VPC with Terraform (S3 locking, Lambda FinOps stop) and keyless GitHub OIDC CI/CD deploying Ansible over SSM with 60s ephemeral keys and zero inbound ports.",
+        "Delivered observability as code (Prometheus, 12-panel Grafana dashboard, 3 alert rules, Discord routing) and two outbound Cloudflare Tunnels with Zero Trust Access protecting Grafana."
+      ],
+      "keywords": [
+        "RAG",
+        "LLM Integration",
+        "Prompt Grounding",
+        "FastAPI",
+        "Pydantic",
+        "httpx",
+        "ChromaDB",
+        "ONNX",
+        "all-MiniLM-L6-v2",
+        "Ollama",
+        "Groq",
+        "pytest",
+        "Ruff",
+        "Docker",
+        "Nginx",
+        "Terraform",
+        "Ansible",
+        "AWS",
+        "GitHub Actions",
+        "Prometheus",
+        "Grafana",
+        "Cloudflare"
+      ]
+    },
+    {
+      "name": "Security Operation Labs | Splunk & TryHackMe - SOC Level 1",
+      "description": "Self-project.",
+      "highlights": [
+        "Monitored multi-source security logs using Splunk SIEM, triaged Tier-1 alerts, investigated APT/ransomware activity against MITRE ATT&CK and produced incident reports following SOC escalation procedures."
+      ],
+      "keywords": [
+        "Splunk",
+        "SIEM",
+        "MITRE ATT&CK",
+        "TryHackMe"
+      ]
+    },
+    {
+      "name": "Final Year Project (Bachelor): Virtual Pneumatic Control Simulator",
+      "entity": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "startDate": "2024-10",
+      "endDate": "2025-07",
+      "highlights": [
+        "Developed a web-based pneumatic control simulator using Python Flask, HTML, CSS and JavaScript, integrating MATLAB Simulink PID control with interactive parameter tuning for system response analysis."
+      ],
+      "keywords": [
+        "Python",
+        "Flask",
+        "JavaScript",
+        "MATLAB Simulink",
+        "PID Control"
+      ]
+    },
+    {
+      "name": "Integrated Design Project: IQRA - Intelligent Quranic Recitation System",
+      "entity": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "startDate": "2024-03",
+      "endDate": "2024-06",
+      "highlights": [
+        "Created real-time Quranic recitation recognition using Python, Speech-to-Text APIs and Raspberry Pi with audio preprocessing and a Tkinter GUI, receiving the UTeM Entrepreneurship Award."
+      ],
+      "keywords": [
+        "Python",
+        "Speech-to-Text",
+        "Raspberry Pi",
+        "Audio Preprocessing",
+        "Tkinter"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Core Expertise",
+      "keywords": [
+        "AI/ML Engineering",
+        "MLOps",
+        "DevOps & CI/CD",
+        "Observability",
+        "LLM Integration & RAG",
+        "Speech Recognition (ASR) & Diarization",
+        "Model Evaluation",
+        "Audio Data Pipelines",
+        "GPU Container Delivery",
+        "Infrastructure as Code (IaC)"
+      ]
+    },
+    {
+      "name": "AI/ML & Speech",
+      "keywords": [
+        "Python",
+        "PyTorch",
+        "Hugging Face Transformers",
+        "PEFT/LoRA",
+        "Unsloth",
+        "Whisper",
+        "faster-whisper",
+        "CTranslate2"
+      ]
+    },
+    {
+      "name": "LLM & RAG Engineering",
+      "keywords": [
+        "Ollama",
+        "Groq",
+        "ChromaDB",
+        "ONNX Embeddings",
+        "Pydantic Structured Outputs",
+        "Prompt Grounding",
+        "LLM Failover"
+      ]
+    },
+    {
+      "name": "Backend & Frontend",
+      "keywords": [
+        "FastAPI",
+        "Pydantic",
+        "httpx",
+        "TypeScript",
+        "React"
+      ]
+    },
+    {
+      "name": "Testing & Quality",
+      "keywords": [
+        "pytest",
+        "Playwright",
+        "Ruff"
+      ]
+    },
+    {
+      "name": "DevOps & CI/CD",
+      "keywords": [
+        "Docker",
+        "Docker Compose",
+        "Nginx",
+        "Linux",
+        "Bash",
+        "Git",
+        "GitHub Actions",
+        "GHCR",
+        "Ansible"
+      ]
+    },
+    {
+      "name": "Cloud & Infrastructure as Code",
+      "keywords": [
+        "Terraform",
+        "AWS (EC2, VPC, S3, IAM/OIDC, SSM, Lambda, EventBridge)",
+        "Cloudflare (Tunnel, Zero Trust Access)"
+      ]
+    },
+    {
+      "name": "Observability",
+      "keywords": [
+        "Prometheus",
+        "Grafana"
+      ]
+    },
+    {
+      "name": "Security Operations",
+      "keywords": [
+        "Splunk SIEM",
+        "MITRE ATT&CK",
+        "Alert Triage",
+        "Incident Reporting"
+      ]
+    },
+    {
+      "name": "Soft Skills",
+      "keywords": [
+        "Leadership",
+        "Time Management",
+        "Problem-Solving",
+        "Teamwork",
+        "Communication",
+        "Critical Thinking"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "area": "Computer Engineering",
+      "studyType": "Bachelor of Computer Engineering (Hons.)",
+      "startDate": "2022-03",
+      "endDate": "2025-07"
+    }
+  ],
+  "awards": [
+    {
+      "title": "UTeM Entrepreneurship Award",
+      "date": "2024-06",
+      "awarder": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "summary": "Received for IQRA - Intelligent Quranic Recitation System (Integrated Design Project)."
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Certificate of Completion – DevOps Bootcamp 2026 (Cohort 2)",
+      "issuer": "Infratify",
+      "date": "2026-12"
+    },
+    {
+      "name": "CompTIA SecurityX/CASP+",
+      "issuer": "CompTIA",
+      "date": "2026-07"
+    },
+    {
+      "name": "Cisco Ethical Hacker",
+      "issuer": "Cisco",
+      "date": "2025-12"
+    },
+    {
+      "name": "Certificate of Completion – Certified in Cybersecurity (CC) Training",
+      "issuer": "ISC2",
+      "date": "2025-11"
+    },
+    {
+      "name": "SMCT-PLC 1: Programmable Logic Controllers",
+      "date": "2025-08"
+    }
+  ],
+  "languages": [
+    {
+      "language": "Malay",
+      "fluency": "Native"
+    },
+    {
+      "language": "English",
+      "fluency": "Fluent"
+    }
+  ]
+}
