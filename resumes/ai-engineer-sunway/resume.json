@@ -68,7 +68,6 @@
       "name": "AI Chatbot Platform: RAG & LLM Engineering, MLOps",
       "description": "Self-project. Live demo available on request (full stack deploys in about 5 minutes).",
       "url": "https://github.com/HaniffKamal/ai-chatbot-devops",
-      "startDate": "2026",
       "highlights": [
         "Built a RAG pipeline with header-aware Markdown chunking, in-process ONNX embeddings and top-5 semantic retrieval from ChromaDB.",
         "Grounded answers with an 8-rule anti-hallucination prompt and a 3-tier LLM failover (hosted Groq, local Ollama, safe fallback).",

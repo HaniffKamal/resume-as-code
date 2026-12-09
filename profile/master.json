@@ -83,7 +83,6 @@
       "name": "AI Chatbot Platform: RAG & LLM Engineering, DevOps & MLOps",
       "description": "Self-project. Production-grade RAG chatbot grounded in a curated Markdown knowledge base, with a FastAPI backend, multi-provider LLM failover, and fully automated AWS infrastructure, CI/CD, and observability. Live demo available on request: the full stack deploys in about 5 minutes.",
       "url": "https://github.com/HaniffKamal/ai-chatbot-devops",
-      "startDate": "2026",
       "highlights": [
         "Engineered the RAG pipeline: header-aware Markdown chunking on ##/### headings with a [DocTitle - Section] context tag prepended to each chunk to strengthen vector matching, filtering of fragments of 30 characters or fewer, and top-5 semantic retrieval from ChromaDB capped at the collection size.",
         "Moved embeddings to an in-process sentence-embedding model via ONNX on CPU (384-dim), decoupling retrieval from the LLM runtime; made ingestion non-destructive and idempotent (delete-then-upsert by chunk ID, preserving the collection) with automatic reset on embedding-dimension change (768 to 384) and self-healing of stale collection handles.",
