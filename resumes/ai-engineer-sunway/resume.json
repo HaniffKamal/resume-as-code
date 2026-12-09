@@ -1,0 +1,226 @@
+{
+  "basics": {
+    "name": "Abdullah Haniff bin Kamal",
+    "label": "Research Officer | AI/ML Engineering & MLOps",
+    "email": "haniffkamal.abd@gmail.com",
+    "phone": "+6011-72216163",
+    "summary": "Computer Engineering graduate and Research Officer in AI/ML Engineering, building and evaluating deep learning models with Python and PyTorch. Fine-tuned a pretrained ASR model with LoRA to cut Malay word error rate from 17.5% to 8.1%, built large-scale datasets and reproducible evaluation pipelines, benchmarked anti-spoofing models (~99% accuracy, sub-1% EER), and deployed models behind FastAPI REST APIs with Docker on Linux.",
+    "location": {
+      "city": "Seri Kembangan",
+      "region": "Selangor",
+      "countryCode": "MY"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "HaniffKamal",
+        "url": "https://github.com/HaniffKamal"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "haniff-kamal",
+        "url": "https://www.linkedin.com/in/haniff-kamal"
+      }
+    ]
+  },
+  "work": [
+    {
+      "company": "MIMOS Berhad",
+      "position": "Research Officer | Speech AI, LLM Integration & Audio Forensics",
+      "location": "Malaysia",
+      "startDate": "2026-04",
+      "highlights": [
+        "Fine-tuned a pretrained ASR model with LoRA on ~17 h of Malay speech, cutting WER from 17.5% to 8.1%.",
+        "Fixed data leakage and misaligned text: re-split by recording and quarantined 426 unfixable clips.",
+        "Ran a learning-rate sweep and a 10-epoch study, selecting settings by dev-set WER to save GPU time.",
+        "Built a reproducible evaluation pipeline with bootstrap 95% CIs, regression checks and beam-vs-greedy tests.",
+        "Validated an anti-spoofing model on 10,000 real/synthetic files: ~99% accuracy and sub-1% EER.",
+        "Benchmarked five ASR systems on 749 Malay utterances; chose a configuration at ~7.4% WER and ~20x real-time.",
+        "Evaluated three speaker diarization systems on 250+ recordings, reaching ~3.2% DER in-domain.",
+        "Built a config-driven benchmark suite profiling latency, real-time factor, throughput and peak VRAM.",
+        "Built a 300+ h Malay speech corpus with pseudo-labeling and quality gates auto-accepting ~94% of clips.",
+        "Generated 10,000 synthetic Malay audio files (~60 h) with a fault-tolerant, leakage-safe TTS pipeline.",
+        "Orchestrated four ML models in one FastAPI pipeline, processing a ~6.6 s clip end to end in ~4 s.",
+        "Extracted fraud indicators with an on-premise LLM, keeping forensic verdicts rule-based and auditable.",
+        "Packaged GPU services into multi-stage Docker images and a five-service, air-gapped Compose stack.",
+        "Wrote 180+ automated tests (~87% coverage) and a Playwright harness with ~99% verdict agreement."
+      ]
+    },
+    {
+      "company": "Himex Sdn Bhd",
+      "position": "IT & System Support (Internship)",
+      "location": "Jasin, Melaka",
+      "startDate": "2024-07",
+      "endDate": "2024-09",
+      "highlights": [
+        "Designed, developed and launched the company's public website and backend services.",
+        "Installed, configured and tested networked CCTV and NVR surveillance systems.",
+        "Resolved hardware, software and network issues; wrote technical documentation and trained staff."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "AI Chatbot Platform: RAG & LLM Engineering, MLOps",
+      "description": "Self-project. Live at <a href='https://chatbot.haniffkamal.my'>chatbot.haniffkamal.my</a>.",
+      "url": "https://github.com/HaniffKamal/ai-chatbot-devops",
+      "startDate": "2026",
+      "highlights": [
+        "Built a RAG pipeline with header-aware chunking, ONNX embeddings and top-5 ChromaDB retrieval.",
+        "Grounded answers with an 8-rule anti-hallucination prompt and 3-tier LLM failover (Groq, Ollama).",
+        "Served it as an async FastAPI REST API with Pydantic contracts and a /health deployment gate.",
+        "Shipped through GitHub Actions CI (23 pytest tests, ~79% coverage) to non-root Docker on AWS."
+      ],
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "RAG",
+        "ChromaDB",
+        "ONNX",
+        "Docker",
+        "pytest",
+        "GitHub Actions",
+        "AWS"
+      ]
+    },
+    {
+      "name": "Integrated Design Project: IQRA - Intelligent Quranic Recitation System",
+      "entity": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "startDate": "2024-03",
+      "endDate": "2024-06",
+      "highlights": [
+        "Built real-time recitation recognition on Raspberry Pi with Speech-to-Text APIs and audio preprocessing."
+      ]
+    },
+    {
+      "name": "Final Year Project (Bachelor): Virtual Pneumatic Control Simulator",
+      "entity": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "startDate": "2024-10",
+      "endDate": "2025-07",
+      "highlights": [
+        "Built a Python Flask web simulator integrating MATLAB Simulink PID control with live parameter tuning."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "AI/ML & Deep Learning",
+      "keywords": [
+        "Python",
+        "PyTorch",
+        "Hugging Face Transformers",
+        "PEFT/LoRA",
+        "Unsloth",
+        "Torchaudio",
+        "ASR Fine-Tuning"
+      ]
+    },
+    {
+      "name": "Model Evaluation",
+      "keywords": [
+        "WER",
+        "CER",
+        "DER",
+        "EER",
+        "ROC-AUC",
+        "Balanced Accuracy",
+        "Confusion Matrices",
+        "RTF",
+        "VRAM Profiling"
+      ]
+    },
+    {
+      "name": "Data Engineering",
+      "keywords": [
+        "Pseudo-Labelling",
+        "Consensus Quality Gates",
+        "Synthetic Data (TTS)",
+        "Leakage-Safe Splits",
+        "FFmpeg"
+      ]
+    },
+    {
+      "name": "APIs & LLMs",
+      "keywords": [
+        "FastAPI (REST/OpenAPI)",
+        "Pydantic",
+        "Ollama",
+        "RAG",
+        "ChromaDB",
+        "ONNX Embeddings"
+      ]
+    },
+    {
+      "name": "MLOps & DevOps",
+      "keywords": [
+        "Linux",
+        "Git",
+        "Docker",
+        "Docker Compose",
+        "GitHub Actions",
+        "pytest",
+        "Playwright",
+        "Bash"
+      ]
+    },
+    {
+      "name": "Soft Skills",
+      "keywords": [
+        "Problem-Solving",
+        "Critical Thinking",
+        "Technical Documentation",
+        "Cross-Functional Teamwork"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "area": "Computer Engineering",
+      "studyType": "Bachelor of Computer Engineering (Hons.)",
+      "city": "Melaka",
+      "startDate": "2022-03",
+      "endDate": "2025-07"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Certificate of Completion – DevOps Bootcamp 2026 (Cohort 2)",
+      "issuer": "Infratify",
+      "date": "2026-12"
+    },
+    {
+      "name": "CompTIA SecurityX (CASP+)",
+      "issuer": "CompTIA",
+      "date": "2026-07"
+    },
+    {
+      "name": "Cisco Ethical Hacker",
+      "issuer": "Cisco",
+      "date": "2025-12"
+    },
+    {
+      "name": "Certificate of Completion – Certified in Cybersecurity (CC) Training",
+      "issuer": "ISC2",
+      "date": "2025-11"
+    }
+  ],
+  "awards": [
+    {
+      "title": "UTeM Entrepreneurship Award",
+      "date": "2024-06",
+      "awarder": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "summary": "For IQRA - Intelligent Quranic Recitation System (Integrated Design Project)."
+    }
+  ],
+  "languages": [
+    {
+      "language": "Malay",
+      "fluency": "Native"
+    },
+    {
+      "language": "English",
+      "fluency": "Fluent"
+    }
+  ]
+}
