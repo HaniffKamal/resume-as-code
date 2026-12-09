@@ -1,10 +1,10 @@
 {
   "basics": {
-    "name": "Abdullah Haniff bin KamaL",
+    "name": "Abdullah Haniff bin Kamal",
     "label": "Research Officer | AI Engineering, MLOps & DevOps",
     "email": "haniffkamal.abd@gmail.com",
     "phone": "+6011-72216163",
-    "summary": "Research Officer specializing in AI/ML Engineering, MLOps, and DevOps, building speech and language systems with pretrained models, local LLMs, and FastAPI. Experience spans fine-tuning Whisper for Malay speech recognition with LoRA, RAG and LLM applications with grounded prompting and multi-provider failover, automated model benchmarking, large-scale audio pipelines, GPU Docker Compose delivery on Linux, and AWS CI/CD automation.",
+    "summary": "Research Officer specializing in AI/ML Engineering, MLOps, DevOps, and Cloud Infrastructure, building on-premise speech and language systems with pretrained models, local LLMs, and FastAPI. Experience spans fine-tuning a pretrained ASR model for Malay speech recognition with LoRA, multi-model orchestration, deterministic LLM reliability guardrails, RAG applications with grounded prompting and multi-provider failover, automated model benchmarking, large-scale audio data engineering, air-gapped GPU Docker Compose delivery on Linux, and keyless AWS CI/CD and Infrastructure as Code (IaC) automation.",
     "location": {
       "city": "Seri Kembangan",
       "region": "Selangor",
@@ -29,15 +29,32 @@
       "position": "Research Officer | Speech AI, LLM Integration & Audio Forensics",
       "location": "Malaysia",
       "startDate": "2026-04",
+      "summary": "AI/ML engineer on a Malay speech-forensics research programme, responsible for the applied-AI, backend orchestration, containerised GPU packaging, data pipelines, and automated evaluation/verification harnesses around core speech and acoustic detection models. System maturity: TRL 4 (components integrated and validated in an on-premise laboratory environment); metrics reflect controlled laboratory benchmarks, not public production telemetry.",
       "highlights": [
-        "Fine-tuned OpenAI Whisper large-v3 on about 17 hours of Malay news speech using LoRA (Unsloth + PEFT); word error rate on the held-out test set fell from 17.5% to 8.1%, a 54% relative reduction.",
+        "Fine-tuned a large pretrained ASR (speech-to-text) model on about 17 hours of Malay news speech using LoRA (Unsloth + PEFT); word error rate on the held-out test set fell from 17.5% to 8.1%, a 54% relative reduction.",
         "Found and fixed data problems inflating the fine-tuning error rate: re-aligned text that was misaligned at clip boundaries, re-split train/test by recording to stop clips from the same recording leaking across splits, and quarantined 426 clips that could not be fixed, giving an honest, leak-free evaluation set.",
         "Ran a learning-rate sweep (1e-4, 3e-4, 1e-3), picked the best setting by dev-set WER, and ran a 10-epoch study showing longer training did not improve the model, saving GPU time.",
         "Built a reproducible ASR evaluation pipeline that reports bootstrap 95% confidence intervals grouped by recording, checks the base model's Malay FLEURS score for regressions, compares beam search with greedy decoding, and records each run's settings automatically for tracking.",
-        "Built an on-premise FastAPI speech-forensics prototype combining ASR, diarization, anti-spoofing, and a local Qwen 3.5 4B LLM via Ollama (~4 s end-to-end, ~120 tokens/s).",
-        "Implemented schema-validated LLM outputs (Pydantic, JSON repair, fallbacks) and decoupled language analysis from deterministic acoustic rules to prevent hallucinated verdicts.",
-        "Packaged the TRL 4 prototype into three Docker images and a five-service GPU Compose stack for air-gapped evaluation, backed by 180+ automated tests (~87% coverage) and Playwright QA.",
-        "Built a model benchmark suite validating anti-spoofing (~99% accuracy, sub-1% EER) and ASR (~7.4% WER, ~20x real-time), plus Malay audio pipelines (300+ h news, 10,000 synthetic)."
+        "Served a 4-bit quantised local LLM through Ollama's chat API inside a FastAPI service to extract structured language intelligence (speaker profile, language/dialect, sentiment, emotion, intent, English translation, named entities, and fraud indicators) with zero external cloud API calls, keeping sensitive audio and transcripts strictly on-premise.",
+        "Built a multi-layered reliability and validation wrapper around generative outputs: schema-first prompting mapped to strict Pydantic models, temperature=0 with fixed system prompts for reproducibility, automated stripping of reasoning/think tags, repair of malformed JSON braces and quotes, scalar-to-list field coercion, and a few-shot fallback path when models reject constrained structured-output mode.",
+        "Implemented hallucination guards and graceful failure isolation: quarantined low-confidence ASR transcripts before LLM ingestion so the model never analyzes unverified text, and isolated LLM timeouts/errors so speech, diarization, and acoustic sections still return intact.",
+        "Enforced strict separation of concerns: the LLM never decides audio authenticity. Deterministic rules over measured acoustic probabilities generate forensic verdicts and fraud vectors so outputs stay auditable and cannot invent numbers; when the acoustic detector is unavailable, the system returns 'unknown' rather than a false 'authentic' label.",
+        "Unified previously separate detection, transcription, diarization, and language tools into a single FastAPI pipeline orchestrating four ML models across three services.",
+        "Ran ASR and speaker diarization first and passed structured transcripts and speaker segments to the partner acoustic-detection service, so GPU memory is not wasted loading duplicate ASR models and reports never carry conflicting transcripts.",
+        "Designed a versioned, schema-validated JSON response contract capturing acoustic evidence, text intelligence, and per-stage latency/token-throughput telemetry.",
+        "Achieved ~4 seconds end-to-end processing for a ~6.6-second audio clip in the lab with warm models, with the LLM stage accounting for roughly half of the latency at ~120 tokens/s.",
+        "Built a React + TypeScript analyst dashboard with chunk-level score tables, consolidated speaker-segment timelines, waveform/spectrogram visualizations, and full JSON report export.",
+        "Engineered three Docker images with multi-stage builds: a Python 3.12 + CUDA PyTorch backend running as a non-root user with container healthchecks, a Bun-built React/TypeScript frontend served via unprivileged Nginx, and an isolated partner acoustic-detector image.",
+        "Orchestrated a five-service Docker Compose stack (Ollama runtime, model-initialization job, acoustic detector, FastAPI backend, and Nginx/React frontend) over an isolated bridge network with service-name DNS, CUDA GPU reservations, health-gated startup (depends_on conditions ensure models are pulled and warmed before API startup), named model-cache volumes, and APP_UID/APP_GID host file-ownership alignment.",
+        "Enabled fully offline, air-gapped evaluation using pull_policy: never and Makefile automation to build, export, and load pinned image tarballs without registry access.",
+        "Built a configuration-driven matrix benchmarking suite (models × datasets) with a model registry, automated GPU memory teardown between runs, per-model reports, profiling (latency, real-time factor, throughput, peak VRAM), and auto-generated leaderboards.",
+        "Integrated a fine-tuned self-supervised speech model for anti-spoofing, reproducing its exact preprocessing (resampling, DC/high-pass filtering, fixed-window cropping, loudness normalization, filterbank features, temporal pooling) while preserving validation-derived threshold provenance; achieved ~99% accuracy and sub-1% EER on a 10,000-file balanced set (5,000 real / 5,000 synthetic) and ~97% accuracy with whole-audio chunked scoring.",
+        "Benchmarked five ASR systems across 749 Malay utterances (~2.3 hours), reaching ~7.3% best WER, and selected an operational configuration at ~7.4% WER and ~20x real-time on ~4 GB VRAM (~2.5x faster than the PyTorch baseline).",
+        "Evaluated three speaker diarization systems across 250+ recordings in two domains, recording ~3.2% DER in-domain and quantifying degradation to ~12% DER on colloquial Malay speech.",
+        "Built a Malay broadcast-news corpus: deduplicated 15,000+ raw recordings and segmented them into 110,000+ clips (300+ hours), then applied Malay ASR pseudo-labeling and multi-metric consensus quality gates (error rate, confidence, no-speech probability, compression ratio, language probability) to auto-accept ~94% while routing edge cases to a local resumable review UI.",
+        "Built a fault-tolerant batch synthesis pipeline generating 10,000 Malay audio files (~60 hours) across two TTS engines, five cloned voices, and five text domains, with companion JSON metadata, atomic validated writes, corrupt-file purging, disk-space guards, automatic resume, and leakage-safe dataset splits.",
+        "Hardened platform reliability with 180+ automated tests (~87% statement coverage on the core platform), Ruff linting, and deterministic timestamped artifacts.",
+        "Built an end-to-end browser verification harness (Playwright + pytest) tested against a balanced 100-file multi-format benchmark (WAV/MP3/FLAC/M4A) plus invalid-input fixtures, recording ~99% platform verdict agreement, 100% specialist agreement, 100% invalid-input rejection, and a case-linked SHA-256 evidence package for technical review."
       ]
     },
     {
@@ -47,9 +64,9 @@
       "startDate": "2024-07",
       "endDate": "2024-09",
       "highlights": [
-        "Developed and launched the company website and backend while supporting system infrastructure setup.",
-        "Installed, configured, and validated networked CCTV and NVR systems to meet operational requirements.",
-        "Troubleshot IT issues, prepared technical documentation, and guided staff on daily system usage."
+        "Designed, developed, and launched the company's public website and backend services while assisting with core office IT infrastructure setup.",
+        "Installed, configured, and tested networked CCTV and NVR surveillance systems across company premises, ensuring reliable recording, network accessibility, and operational compliance.",
+        "Diagnosed and resolved hardware, software, and network connectivity issues across staff workstations, authored user guides and technical documentation, and trained non-technical staff on daily system workflows."
       ]
     }
   ],
@@ -61,26 +78,30 @@
       "startDate": "2026",
       "highlights": [
         "Engineered the RAG pipeline: header-aware Markdown chunking on ##/### headings with a [DocTitle - Section] context tag prepended to each chunk to strengthen vector matching, filtering of fragments of 30 characters or fewer, and top-5 semantic retrieval from ChromaDB capped at the collection size.",
-        "Moved embeddings to in-process all-MiniLM-L6-v2 via ONNX on CPU, decoupling retrieval from the LLM server; made ingestion non-destructive (delete-then-upsert by chunk ID, preserving the collection) with automatic reset on embedding-dimension change (768 to 384) and self-healing of stale collection handles.",
+        "Moved embeddings to an in-process sentence-embedding model via ONNX on CPU (384-dim), decoupling retrieval from the LLM runtime; made ingestion non-destructive and idempotent (delete-then-upsert by chunk ID, preserving the collection) with automatic reset on embedding-dimension change (768 to 384) and self-healing of stale collection handles.",
         "Grounded generation with an 8-rule anti-hallucination system prompt: answer only from retrieved context, never invent or extrapolate tools, redirect unknown answers to contact details, never reveal the prompt, and prefer concrete evidence such as metrics, tools, and dates.",
-        "Built a 3-tier LLM failover orchestrator with environment-specific priority (Groq openai/gpt-oss-20b first in production, local Ollama llama3.2:1b on an RTX 3060 first in development, then graceful degradation), returning an immutable typed result contract; empty responses trigger failover so chat errors degrade gracefully instead of surfacing 500s.",
-        "Served the model through an async FastAPI service with lifespan-managed httpx keep-alive pools, per-provider timeouts and health probes, Pydantic request/response contracts (1-1000 character messages, provider, context-used and degraded status reported), and a /health check that reports degraded when the RAG index is empty, used as the CD gate.",
-        "Exposed Prometheus metrics including a custom RAG indexed-chunks gauge; covered failover, degradation, input validation, and retrieval with 23 pytest tests (79% coverage against a 75% floor) plus Ruff lint and format gates in CI.",
+        "Built a 3-tier LLM failover orchestrator with environment-specific priority (a hosted Groq LLM first in production, a local Ollama LLM with GPU passthrough first in development, then a safe fallback response), returning an immutable typed result contract; empty responses trigger failover so chat errors degrade gracefully instead of surfacing 500s.",
+        "Served the model through an async FastAPI service with lifespan-managed httpx.AsyncClient connection pools, per-provider timeouts and health probes, Pydantic request/response contracts (1-1000 character messages; provider, context-used and degraded status reported), production startup guards that block insecure CORS configurations, and a /health check that reports degraded when the RAG index is empty, used as the CD gate.",
         "Built an iframe-embeddable chat UI rendering Markdown sanitized with marked + DOMPurify, with a live health status pill and Stop/Retry recovery, plus a ChromaDB inspector CLI with semantic query for debugging retrieval.",
-        "Built a containerized FastAPI/ChromaDB RAG chatbot (ONNX embeddings, dual-engine Ollama/Groq failover) with non-root containers, Nginx rate limiting, and 79% pytest coverage in CI.",
-        "Provisioned a two-host AWS VPC with Terraform (S3 locking, Lambda FinOps stop) and keyless GitHub OIDC CI/CD deploying Ansible over SSM with 60s ephemeral keys and zero inbound ports.",
-        "Delivered observability as code (Prometheus, 12-panel Grafana dashboard, 3 alert rules, Discord routing) and two outbound Cloudflare Tunnels with Zero Trust Access protecting Grafana."
+        "Covered failover, degradation, input validation, and retrieval with 23 pytest unit/integration tests (~79% coverage, builds fail below a 75% floor); GitHub Actions CI enforces Ruff lint/format checks and pushes multi-stage Docker builds to GHCR.",
+        "Provisioned all cloud infrastructure with 11 Terraform module blocks across 7 official AWS modules (vpc, security-group, iam-role, iam-oidc-provider, ec2-instance, lambda, eventbridge), backed by an encrypted S3 remote state with native state locking (use_lockfile = true).",
+        "Separated workloads into a two-host VPC architecture (a nightly-stopped app host and an always-on monitoring host) without a NAT Gateway (~$32/mo saved) or Elastic IPs, using security-group-to-security-group rules (:8000, :9100) instead of CIDR blocks.",
+        "Automated daily cost optimization with an EventBridge cron schedule triggering an IAM-scoped AWS Lambda function that stops only the app instance, paired with Makefile start/stop wrappers that poll SSM agent readiness.",
+        "Implemented keyless CD: GitHub Actions authenticates to AWS via OIDC (branch-pinned subject claim), pushes an ephemeral Ed25519 public key via EC2 Instance Connect (60-second TTL), and runs Ansible over AWS SSM Session Manager with SSH multiplexing (ControlMaster), requiring zero stored cloud credentials and zero open inbound ports (port 22 never opened).",
+        "Hardened runtime containers with non-root execution (UID 10001 backend, UID 101 Nginx), explicit Docker HEALTHCHECKs, Nginx per-IP rate limiting (10 req/min, burst 5), CSP frame-ancestors, and 64 KB request body limits.",
+        "Provisioned Prometheus (loopback-bound, with a custom RAG indexed-chunks gauge) and Grafana entirely from Git via Ansible: 4 scrape jobs across both hosts, a 12-panel dashboard, 3 alert rules (backend-down, rag-index-empty, and host-down tuned with noDataState: OK to prevent false pages during FinOps shutdowns), and Discord webhook alert routing.",
+        "Eliminated all public inbound firewall ports by publishing the app and Grafana through two outbound-only Cloudflare Tunnels, with Grafana behind Cloudflare Zero Trust Access (email OTP identity gate)."
       ],
       "keywords": [
         "RAG",
         "LLM Integration",
         "Prompt Grounding",
+        "Python",
         "FastAPI",
         "Pydantic",
         "httpx",
         "ChromaDB",
         "ONNX",
-        "all-MiniLM-L6-v2",
         "Ollama",
         "Groq",
         "pytest",
@@ -91,6 +112,7 @@
         "Ansible",
         "AWS",
         "GitHub Actions",
+        "GHCR",
         "Prometheus",
         "Grafana",
         "Cloudflare"
@@ -98,15 +120,29 @@
     },
     {
       "name": "Security Operation Labs | Splunk & TryHackMe - SOC Level 1",
-      "description": "Self-project.",
+      "description": "Self-project. Blue-team monitoring, SIEM triage, and incident response.",
       "highlights": [
-        "Monitored multi-source security logs using Splunk SIEM, triaged Tier-1 alerts, investigated APT/ransomware activity against MITRE ATT&CK and produced incident reports following SOC escalation procedures."
+        "Ingested and analyzed multi-source Windows, Linux, network, and firewall telemetry in Splunk SIEM to detect anomalous authentication, lateral movement, and persistence mechanisms.",
+        "Triaged Tier-1 security alerts, mapped adversarial TTPs (APT simulations and ransomware behaviors) against the MITRE ATT&CK framework, and authored structured incident investigation reports following standard SOC escalation procedures."
       ],
       "keywords": [
         "Splunk",
         "SIEM",
         "MITRE ATT&CK",
+        "Incident Response",
         "TryHackMe"
+      ]
+    },
+    {
+      "name": "Personal Homelab",
+      "description": "Ongoing hands-on infrastructure sandbox.",
+      "highlights": [
+        "Repurposed a Linux laptop with hardened SSH remote access and Tailscale mesh VPN networking for secure cross-network administration and self-hosted experimentation."
+      ],
+      "keywords": [
+        "Linux",
+        "SSH",
+        "Tailscale"
       ]
     },
     {
@@ -115,12 +151,13 @@
       "startDate": "2024-10",
       "endDate": "2025-07",
       "highlights": [
-        "Developed a web-based pneumatic control simulator using Python Flask, HTML, CSS and JavaScript, integrating MATLAB Simulink PID control with interactive parameter tuning for system response analysis."
+        "Built an interactive web-based control engineering simulator using Python Flask and a responsive HTML/CSS/JavaScript frontend.",
+        "Integrated MATLAB Simulink pneumatic actuator models with live PID controller parameter tuning (Kp, Ki, Kd) to visualize transient and steady-state system response curves."
       ],
       "keywords": [
         "Python",
         "Flask",
-        "JavaScript",
+        "HTML/CSS/JavaScript",
         "MATLAB Simulink",
         "PID Control"
       ]
@@ -131,13 +168,14 @@
       "startDate": "2024-03",
       "endDate": "2024-06",
       "highlights": [
-        "Created real-time Quranic recitation recognition using Python, Speech-to-Text APIs and Raspberry Pi with audio preprocessing and a Tkinter GUI, receiving the UTeM Entrepreneurship Award."
+        "Engineered a real-time Quranic recitation recognition and feedback prototype deployed on Raspberry Pi edge hardware, receiving the UTeM Entrepreneurship Award.",
+        "Implemented audio capture and preprocessing pipelines paired with Speech-to-Text APIs and a responsive Tkinter GUI to evaluate recitation accuracy in real time."
       ],
       "keywords": [
         "Python",
-        "Speech-to-Text",
+        "Speech-to-Text APIs",
         "Raspberry Pi",
-        "Audio Preprocessing",
+        "Audio Signal Processing",
         "Tkinter"
       ]
     }
@@ -159,95 +197,125 @@
       ]
     },
     {
-      "name": "AI/ML & Speech",
-      "keywords": [
-        "Python",
-        "PyTorch",
-        "Hugging Face Transformers",
-        "PEFT/LoRA",
-        "Unsloth",
-        "Whisper",
-        "faster-whisper",
-        "CTranslate2"
-      ]
-    },
-    {
-      "name": "LLM & RAG Engineering",
+      "name": "AI / LLM Engineering",
       "keywords": [
         "Ollama",
+        "Local LLM Serving",
         "Groq",
+        "RAG Architecture",
         "ChromaDB",
         "ONNX Embeddings",
-        "Pydantic Structured Outputs",
+        "Structured Output / JSON Schema Enforcement",
+        "Pydantic Validation",
+        "Few-Shot Prompting",
+        "Output Repair",
+        "Deterministic Guardrails",
+        "temperature=0 Reproducibility",
         "Prompt Grounding",
         "LLM Failover"
       ]
     },
     {
+      "name": "Speech & Audio ML",
+      "keywords": [
+        "PyTorch",
+        "Hugging Face Transformers",
+        "Torchaudio",
+        "CTranslate2",
+        "PEFT/LoRA",
+        "Unsloth",
+        "ASR Fine-Tuning",
+        "Speaker Diarization",
+        "Anti-Spoofing",
+        "Self-Supervised Speech Models",
+        "Text-to-Speech (TTS)",
+        "Voice Cloning",
+        "VAD Segmentation",
+        "Pseudo-Labelling",
+        "Consensus Quality Gates",
+        "FFmpeg"
+      ]
+    },
+    {
+      "name": "Model Evaluation & QA",
+      "keywords": [
+        "WER",
+        "CER",
+        "DER",
+        "EER",
+        "ROC-AUC",
+        "Balanced Accuracy",
+        "Confusion Matrices",
+        "Real-Time Factor (RTF)",
+        "Peak VRAM Profiling",
+        "Playwright E2E Browser Testing",
+        "pytest",
+        "Ruff",
+        "SHA-256 Verification Manifests"
+      ]
+    },
+    {
       "name": "Backend & Frontend",
       "keywords": [
-        "FastAPI",
-        "Pydantic",
-        "httpx",
+        "Python (3.10-3.12)",
         "TypeScript",
-        "React"
+        "FastAPI",
+        "Pydantic v2",
+        "httpx",
+        "Flask",
+        "REST/OpenAPI",
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "HTML5/CSS3",
+        "JavaScript"
       ]
     },
     {
-      "name": "Testing & Quality",
+      "name": "Containers & DevOps",
       "keywords": [
-        "pytest",
-        "Playwright",
-        "Ruff"
-      ]
-    },
-    {
-      "name": "DevOps & CI/CD",
-      "keywords": [
-        "Docker",
-        "Docker Compose",
-        "Nginx",
+        "Docker (multi-stage builds, non-root UIDs, healthchecks)",
+        "Docker Compose (GPU reservations, health-gated startup, air-gapped tarballs)",
+        "Nginx (reverse proxy, rate limiting, CSP)",
+        "GitHub Actions CI/CD",
+        "GHCR",
         "Linux",
         "Bash",
-        "Git",
-        "GitHub Actions",
-        "GHCR",
-        "Ansible"
+        "Make",
+        "uv",
+        "Git"
       ]
     },
     {
-      "name": "Cloud & Infrastructure as Code",
+      "name": "Cloud, IaC & Security",
       "keywords": [
-        "Terraform",
-        "AWS (EC2, VPC, S3, IAM/OIDC, SSM, Lambda, EventBridge)",
-        "Cloudflare (Tunnel, Zero Trust Access)"
+        "Terraform (official modules, S3 native state locking)",
+        "Ansible (SSM-tunneled SSH)",
+        "AWS (EC2, VPC, S3, IAM/OIDC, SSM Session Manager, EC2 Instance Connect, Lambda, EventBridge)",
+        "Cloudflare (Tunnels, Zero Trust Access)",
+        "Tailscale",
+        "Splunk SIEM",
+        "MITRE ATT&CK"
       ]
     },
     {
       "name": "Observability",
       "keywords": [
         "Prometheus",
-        "Grafana"
-      ]
-    },
-    {
-      "name": "Security Operations",
-      "keywords": [
-        "Splunk SIEM",
-        "MITRE ATT&CK",
-        "Alert Triage",
-        "Incident Reporting"
+        "Grafana",
+        "Alerting (Discord webhooks)"
       ]
     },
     {
       "name": "Soft Skills",
       "keywords": [
         "Leadership",
-        "Time Management",
         "Problem-Solving",
-        "Teamwork",
+        "Critical Thinking",
+        "Technical Documentation",
+        "Cross-Functional Teamwork",
         "Communication",
-        "Critical Thinking"
+        "Time Management"
       ]
     }
   ],
@@ -256,6 +324,7 @@
       "institution": "Universiti Teknikal Malaysia Melaka (UTeM)",
       "area": "Computer Engineering",
       "studyType": "Bachelor of Computer Engineering (Hons.)",
+      "city": "Melaka",
       "startDate": "2022-03",
       "endDate": "2025-07"
     }
@@ -272,26 +341,31 @@
     {
       "name": "Certificate of Completion – DevOps Bootcamp 2026 (Cohort 2)",
       "issuer": "Infratify",
-      "date": "2026-12"
+      "date": "2026-12",
+      "summary": "GitHub Actions CI/CD pipelines, GHCR container publishing, self-hosted runners, Docker Compose deployment automation, gated GitHub Pages delivery, and Ubuntu Terraform/Ansible provisioning."
     },
     {
-      "name": "CompTIA SecurityX/CASP+",
+      "name": "CompTIA SecurityX (CASP+)",
       "issuer": "CompTIA",
-      "date": "2026-07"
+      "date": "2026-07",
+      "summary": "Advanced enterprise security architecture, risk management, cryptographic implementation, and secure systems engineering."
     },
     {
       "name": "Cisco Ethical Hacker",
       "issuer": "Cisco",
-      "date": "2025-12"
+      "date": "2025-12",
+      "summary": "Penetration testing methodologies, vulnerability assessment, network/web exploitation fundamentals, and defensive remediation."
     },
     {
       "name": "Certificate of Completion – Certified in Cybersecurity (CC) Training",
       "issuer": "ISC2",
-      "date": "2025-11"
+      "date": "2025-11",
+      "summary": "Security principles, business continuity/disaster recovery, access controls, network security, and security operations."
     },
     {
       "name": "SMCT-PLC 1: Programmable Logic Controllers",
-      "date": "2025-08"
+      "date": "2025-08",
+      "summary": "Industrial automation fundamentals, ladder logic programming, and hardware I/O interfacing."
     }
   ],
   "languages": [
