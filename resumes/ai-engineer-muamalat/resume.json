@@ -4,7 +4,7 @@
     "label": "Research Officer | AI Engineering, LLM & RAG",
     "email": "haniffkamal.abd@gmail.com",
     "phone": "+6011-72216163",
-    "summary": "Research Officer in AI/ML Engineering with a Computer Engineering background, building secure, on-premise Generative AI and LLM applications in Python. Served a quantised local LLM behind FastAPI REST APIs with schema-validated, hallucination-guarded and auditable outputs, orchestrated four ML models in one pipeline, and fine-tuned an ASR model with LoRA to cut Malay word error rate from 17.5% to 8.1%. Built a RAG chatbot with document ingestion, embeddings and semantic retrieval, deployed on AWS with Docker, Terraform and keyless GitHub Actions CI/CD.",
+    "summary": "Research Officer in AI/ML Engineering with a Computer Engineering background, building LLM applications and REST APIs in Python. Served a quantised local LLM behind FastAPI REST APIs with schema-validated, hallucination-guarded and auditable outputs, orchestrated four ML models in one pipeline, and fine-tuned an ASR model with LoRA to cut Malay word error rate from 17.5% to 8.1%. Built a RAG chatbot with document ingestion, embeddings and semantic retrieval, deployed on AWS with Docker, Terraform and keyless GitHub Actions CI/CD.",
     "location": {
       "city": "Seri Kembangan",
       "region": "Selangor",
@@ -30,7 +30,7 @@
       "location": "Malaysia",
       "startDate": "2026-04",
       "highlights": [
-        "Served a 4-bit quantised local LLM via Ollama in a FastAPI service with zero external API calls, keeping sensitive data on-premise.",
+        "Served a 4-bit quantised local LLM via Ollama in FastAPI to extract intent, sentiment, named entities and fraud cues from speech.",
         "Guarded LLM outputs with schema-first prompts, Pydantic validation, JSON repair and temperature=0 for reproducible results.",
         "Kept results auditable: low-confidence transcripts never reach the LLM, and verdicts come from deterministic rules, not the LLM.",
         "Orchestrated four ML models across three services in one FastAPI pipeline with a versioned JSON contract (~4 s per ~6.6 s clip).",
@@ -123,11 +123,10 @@
   ],
   "skills": [
     {
-      "name": "GenAI & LLM",
+      "name": "LLM & RAG",
       "keywords": [
         "Ollama",
         "Local LLM Serving",
-        "RAG",
         "ChromaDB",
         "ONNX Embeddings",
         "Structured Outputs",
@@ -141,8 +140,7 @@
         "Hallucination Guards",
         "Deterministic Guardrails",
         "Pydantic Validation",
-        "Output Repair",
-        "On-Premise Data Privacy"
+        "Output Repair"
       ]
     },
     {
