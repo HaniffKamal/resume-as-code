@@ -1,0 +1,250 @@
+{
+  "basics": {
+    "name": "Abdullah Haniff bin Kamal",
+    "label": "Research Officer | AI Engineering, LLM & RAG",
+    "email": "haniffkamal.abd@gmail.com",
+    "phone": "+6011-72216163",
+    "summary": "Research Officer in AI/ML Engineering with a Computer Engineering background, building secure, on-premise Generative AI and LLM applications in Python. Served a quantised local LLM behind FastAPI REST APIs with schema-validated, hallucination-guarded and auditable outputs, orchestrated four ML models in one pipeline, and fine-tuned an ASR model with LoRA to cut Malay word error rate from 17.5% to 8.1%. Built a RAG chatbot with document ingestion, embeddings and semantic retrieval, deployed on AWS with Docker, Terraform and keyless GitHub Actions CI/CD.",
+    "location": {
+      "city": "Seri Kembangan",
+      "region": "Selangor",
+      "countryCode": "MY"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "HaniffKamal",
+        "url": "https://github.com/HaniffKamal"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "haniff-kamal",
+        "url": "https://www.linkedin.com/in/haniff-kamal"
+      }
+    ]
+  },
+  "work": [
+    {
+      "company": "MIMOS Berhad",
+      "position": "Research Officer | Speech AI, LLM Integration & Audio Forensics",
+      "location": "Malaysia",
+      "startDate": "2026-04",
+      "highlights": [
+        "Served a 4-bit quantised local LLM via Ollama in a FastAPI service with zero external API calls, keeping sensitive data on-premise.",
+        "Guarded LLM outputs with schema-first prompts, Pydantic validation, JSON repair and temperature=0 for reproducible results.",
+        "Kept results auditable: low-confidence transcripts never reach the LLM, and verdicts come from deterministic rules, not the LLM.",
+        "Orchestrated four ML models across three services in one FastAPI pipeline with a versioned JSON contract (~4 s per ~6.6 s clip).",
+        "Packaged GPU models into multi-stage CUDA Docker images and a health-gated, five-service Compose stack for air-gapped evaluation.",
+        "Fine-tuned a pretrained ASR model with LoRA on ~17 h of Malay speech, cutting held-out WER from 17.5% to 8.1% (54% relative).",
+        "Benchmarked five ASR systems and selected one at ~7.4% WER and ~20x real-time on ~4 GB VRAM, ~2.5x faster than PyTorch.",
+        "Integrated a fine-tuned anti-spoofing model with matched preprocessing, reaching ~99% accuracy and sub-1% EER on 10,000 files."
+      ]
+    },
+    {
+      "company": "Himex Sdn Bhd",
+      "position": "IT & System Support (Internship)",
+      "location": "Jasin, Melaka",
+      "startDate": "2024-07",
+      "endDate": "2024-09",
+      "highlights": [
+        "Designed, developed and launched the company's public website and backend services while assisting with core office IT setup.",
+        "Resolved hardware, software and network issues across staff workstations; wrote user guides and trained non-technical staff."
+      ]
+    },
+    {
+      "company": "Panasonic",
+      "position": "Internship Trainee",
+      "location": "Shah Alam, Selangor",
+      "startDate": "2021-10",
+      "endDate": "2022-01",
+      "highlights": [
+        "Calibrated tube expanders for condensers and evaporators on an HVAC production line, documenting measurements and adjustments."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "AI Chatbot Platform: RAG & LLM Engineering, MLOps",
+      "description": "Self-project. Live demo available on request (full stack deploys in about 5 minutes).",
+      "url": "https://github.com/HaniffKamal/ai-chatbot-devops",
+      "highlights": [
+        "Built RAG document ingestion with header-aware Markdown chunking, in-process ONNX embeddings and idempotent ChromaDB indexing.",
+        "Grounded answers with an 8-rule anti-hallucination prompt and a 3-tier LLM failover (hosted Groq, local Ollama, safe fallback).",
+        "Served it as an async FastAPI REST API with Pydantic request/response contracts and a /health check that gates each deployment.",
+        "Hardened it with non-root containers, Nginx rate limiting, and zero inbound ports via Cloudflare Tunnels and Zero Trust Access.",
+        "Deployed with Docker and keyless GitHub Actions CD to AWS via Terraform, monitored with Prometheus, Grafana and alert rules."
+      ],
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "RAG",
+        "ChromaDB",
+        "ONNX",
+        "Ollama",
+        "Groq",
+        "Docker",
+        "GitHub Actions",
+        "AWS",
+        "Prometheus",
+        "Grafana"
+      ],
+      "endDate": "2026-12"
+    },
+    {
+      "name": "Bootcamp Final Project: AWS Infrastructure as Code, CI/CD & Monitoring",
+      "entity": "Infratify DevOps Bootcamp 2026 (Cohort 2)",
+      "url": "https://github.com/HaniffKamal/devops-bootcamp-project",
+      "highlights": [
+        "Enforced change control: Terraform plans posted on pull requests and a main-protection ruleset requiring five passing checks.",
+        "Ran keyless GitHub Actions CI/CD via OIDC to private Amazon ECR, deploying with Ansible over AWS SSM with port 22 never used.",
+        "Applied least-privilege IAM with one role per server, keeping secrets in SSM Parameter Store SecureStrings read at run time."
+      ],
+      "keywords": [
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "Docker",
+        "Amazon ECR",
+        "GitHub Actions",
+        "Prometheus",
+        "Grafana"
+      ],
+      "endDate": "2026-12"
+    },
+    {
+      "name": "Integrated Design Project: IQRA - Intelligent Quranic Recitation System",
+      "entity": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "startDate": "2024-03",
+      "endDate": "2024-06",
+      "highlights": [
+        "Built real-time Quranic recitation recognition on Raspberry Pi with Speech-to-Text APIs; won the UTeM Entrepreneurship Award."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "GenAI & LLM",
+      "keywords": [
+        "Ollama",
+        "Local LLM Serving",
+        "RAG",
+        "ChromaDB",
+        "ONNX Embeddings",
+        "Structured Outputs",
+        "Prompt Grounding",
+        "LLM Failover"
+      ]
+    },
+    {
+      "name": "Responsible AI",
+      "keywords": [
+        "Hallucination Guards",
+        "Deterministic Guardrails",
+        "Pydantic Validation",
+        "Output Repair",
+        "On-Premise Data Privacy"
+      ]
+    },
+    {
+      "name": "APIs & Integration",
+      "keywords": [
+        "Python",
+        "FastAPI (REST/OpenAPI)",
+        "Pydantic",
+        "httpx",
+        "Multi-Model Orchestration"
+      ]
+    },
+    {
+      "name": "Model Training & Eval",
+      "keywords": [
+        "PyTorch",
+        "Hugging Face Transformers",
+        "PEFT/LoRA",
+        "Unsloth",
+        "WER",
+        "EER",
+        "Real-Time Factor",
+        "VRAM Profiling"
+      ]
+    },
+    {
+      "name": "MLOps & Deployment",
+      "keywords": [
+        "Linux",
+        "Git",
+        "Bash",
+        "Docker",
+        "Docker Compose (GPU)",
+        "GitHub Actions CI/CD",
+        "Prometheus",
+        "Grafana"
+      ]
+    },
+    {
+      "name": "Cloud & IaC",
+      "keywords": [
+        "AWS (EC2, VPC, S3, ECR, IAM/OIDC, SSM, Lambda, EventBridge)",
+        "Terraform",
+        "Ansible",
+        "Cloudflare Tunnels"
+      ]
+    },
+    {
+      "name": "Security",
+      "keywords": [
+        "Least-Privilege IAM",
+        "Zero Trust Access",
+        "Splunk SIEM",
+        "MITRE ATT&CK"
+      ]
+    },
+    {
+      "name": "Languages",
+      "keywords": [
+        "Malay (Native)",
+        "English (Fluent)"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "area": "Computer Engineering",
+      "studyType": "Bachelor of Computer Engineering (Hons.)",
+      "city": "Melaka",
+      "startDate": "2022-03",
+      "endDate": "2025-07"
+    },
+    {
+      "institution": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "area": "Electronic Engineering",
+      "studyType": "Diploma in Electronic Engineering",
+      "city": "Melaka",
+      "startDate": "2019-05",
+      "endDate": "2022-01"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Certificate of Completion – DevOps Bootcamp 2026 (Cohort 2)",
+      "issuer": "Infratify",
+      "date": "2026-12"
+    },
+    {
+      "name": "CompTIA SecurityX (CASP+)",
+      "issuer": "CompTIA",
+      "date": "2026-07"
+    },
+    {
+      "name": "Cisco Ethical Hacker",
+      "issuer": "Cisco",
+      "date": "2025-12"
+    },
+    {
+      "name": "Certificate of Completion – Certified in Cybersecurity (CC) Training",
+      "issuer": "ISC2",
+      "date": "2025-11"
+    }
+  ]
+}
