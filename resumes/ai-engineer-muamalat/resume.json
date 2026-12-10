@@ -93,6 +93,7 @@
     {
       "name": "Bootcamp Final Project: AWS Infrastructure as Code, CI/CD & Monitoring",
       "entity": "Infratify DevOps Bootcamp 2026 (Cohort 2)",
+      "description": "Infrastructure docs at <a href=\"https://docs.haniffkamal.my\">docs.haniffkamal.my</a>. Live demo available on request (full stack deploys in about 5 minutes).",
       "url": "https://github.com/HaniffKamal/devops-bootcamp-project",
       "highlights": [
         "Enforced change control: Terraform plans posted on pull requests and a main-protection ruleset requiring five passing checks.",

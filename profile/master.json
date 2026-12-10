@@ -127,7 +127,7 @@
     {
       "name": "Bootcamp Final Project: AWS Infrastructure as Code, CI/CD & Monitoring",
       "entity": "Infratify DevOps Bootcamp 2026 (Cohort 2)",
-      "description": "Bootcamp capstone, built solo. A containerised web app on AWS with Terraform-provisioned infrastructure, Ansible configuration over SSM with no port 22, GitHub Actions CI/CD to a private ECR, Prometheus/Grafana monitoring, and Cloudflare in front of everything. Full write-up with evidence screenshots at docs.haniffkamal.my.",
+      "description": "Bootcamp capstone, built solo. A containerised web app on AWS with Terraform-provisioned infrastructure, Ansible configuration over SSM with no port 22, GitHub Actions CI/CD to a private ECR, Prometheus/Grafana monitoring, and Cloudflare in front of everything. Full infrastructure write-up with evidence screenshots at <a href=\"https://docs.haniffkamal.my\">docs.haniffkamal.my</a>. Live demo available on request: the full stack deploys in about 5 minutes.",
       "url": "https://github.com/HaniffKamal/devops-bootcamp-project",
       "highlights": [
         "Provisioned the full AWS environment with Terraform: a VPC built with the official terraform-aws-modules/vpc module (public and private subnets, Internet and NAT Gateways), three EC2 hosts with fixed private IPs (a public web server behind an Elastic IP, plus a private Ansible controller and monitoring server), security groups, a private ECR repository, and GitHub OIDC roles, with remote state in S3 using native lock-file locking (use_lockfile).",
