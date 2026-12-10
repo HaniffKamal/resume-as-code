@@ -125,6 +125,44 @@
       "endDate": "2026-12"
     },
     {
+      "name": "Bootcamp Final Project: AWS Infrastructure as Code, CI/CD & Monitoring",
+      "entity": "Infratify DevOps Bootcamp 2026 (Cohort 2)",
+      "description": "Bootcamp capstone, built solo. A containerised web app on AWS with Terraform-provisioned infrastructure, Ansible configuration over SSM with no port 22, GitHub Actions CI/CD to a private ECR, Prometheus/Grafana monitoring, and Cloudflare in front of everything. Full write-up with evidence screenshots at docs.haniffkamal.my.",
+      "url": "https://github.com/HaniffKamal/devops-bootcamp-project",
+      "highlights": [
+        "Provisioned the full AWS environment with Terraform: a VPC built with the official terraform-aws-modules/vpc module (public and private subnets, Internet and NAT Gateways), three EC2 hosts with fixed private IPs (a public web server behind an Elastic IP, plus a private Ansible controller and monitoring server), security groups, a private ECR repository, and GitHub OIDC roles, with remote state in S3 using native lock-file locking (use_lockfile).",
+        "Had Terraform render the Ansible inventory (private IPs and SSM instance IDs) from templates and bootstrap the controller through EC2 user-data (Ansible, AWS CLI, SSM plugin, SSH key fetched from SSM Parameter Store, repository clone), keeping the inventory in step with the provisioned hosts.",
+        "Ran all configuration from the private controller, not a laptop, with Ansible over SSH tunneled through AWS SSM Session Manager (AWS-StartSSHSession ProxyCommand, instance IDs as hosts), so port 22 is never used; administrators also reach every host through Session Manager, with no administration port open to the internet.",
+        "Wrote four Ansible playbooks (host setup, deploy, manual build-and-push, monitoring) on pinned Galaxy roles (geerlingguy.docker, prometheus.prometheus.node_exporter), with the ECR credential helper so Docker authenticates using the instance IAM role; a second full run reports changed=0, confirming idempotency.",
+        "Applied least-privilege IAM with one role per server: the web host pulls only its ECR repository; the controller is scoped to SSM sessions on its two targets, reading the project parameters, and pushing images; the monitoring host has SSM access only; and the web and monitoring roles are explicitly denied the project secrets.",
+        "Containerised the Vite web app with a multi-stage Docker build (Node build stage, Alpine Nginx runtime) and published images to private Amazon ECR, tagged with the commit SHA and latest.",
+        "Built four GitHub Actions workflows: CI (terraform fmt/validate, yamllint, Ansible syntax check, hadolint, app tests and build), a Terraform plan gate that posts the plan as a pull-request comment, build-push-deploy, and GitHub Pages publishing; a main-protection ruleset requires five passing checks before any pull request can merge.",
+        "Automated releases: a push to main touching the app or Ansible code builds and pushes the image to ECR, then uses SSM Run Command to have the controller run the Ansible deploy playbook against the web host with the new tag, recreating the container only when the tag changes.",
+        "Kept CI/CD keyless: workflows authenticate to AWS through GitHub OIDC with no long-lived AWS keys stored (a deploy role usable only from main, a read-only plan role usable only on pull requests), and the SSH key and Cloudflare tunnel token are SSM Parameter Store SecureStrings read at run time and never committed.",
+        "Deployed Prometheus, Grafana, and cloudflared with Docker Compose on the private monitoring server; Prometheus scrapes node_exporter on the web host (port 9100 open only to the monitoring server's /32), and Grafana is provisioned from Git with its Prometheus data source and a web-server CPU, memory, and disk dashboard.",
+        "Put Cloudflare in front of everything: proxied DNS with HTTPS at the edge for the web app, Grafana reachable only through an outbound-only Cloudflare Tunnel with no public port, and the docs on GitHub Pages under a custom domain.",
+        "Documented the build end to end (architecture diagram, step-by-step runbook, security design, 16 evidence screenshots, and teardown steps) and published it on GitHub Pages."
+      ],
+      "keywords": [
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "Docker",
+        "Docker Compose",
+        "Amazon ECR",
+        "AWS SSM",
+        "GitHub Actions",
+        "GitHub OIDC",
+        "Nginx",
+        "Prometheus",
+        "Grafana",
+        "node_exporter",
+        "Cloudflare",
+        "GitHub Pages"
+      ],
+      "endDate": "2026-12"
+    },
+    {
       "name": "Security Operation Labs | Splunk & TryHackMe - SOC Level 1",
       "description": "Self-project. Blue-team monitoring, SIEM triage, and incident response.",
       "highlights": [
@@ -274,8 +312,9 @@
         "Docker (multi-stage builds, non-root UIDs, healthchecks)",
         "Docker Compose (GPU reservations, health-gated startup, air-gapped tarballs)",
         "Nginx (reverse proxy, rate limiting, CSP)",
-        "GitHub Actions CI/CD",
+        "GitHub Actions CI/CD (OIDC, Terraform plan gates, required checks)",
         "GHCR",
+        "GitHub Pages",
         "Linux",
         "Bash",
         "Make",
@@ -287,9 +326,9 @@
       "name": "Cloud, IaC & Security",
       "keywords": [
         "Terraform (official modules, S3 native state locking)",
-        "Ansible (SSM-tunneled SSH)",
-        "AWS (EC2, VPC, S3, IAM/OIDC, SSM Session Manager, EC2 Instance Connect, Lambda, EventBridge)",
-        "Cloudflare (Tunnels, Zero Trust Access)",
+        "Ansible (SSM-tunneled SSH, Galaxy roles, idempotent playbooks)",
+        "AWS (EC2, VPC, ECR, S3, IAM/OIDC, SSM Session Manager, Run Command & Parameter Store, EC2 Instance Connect, Lambda, EventBridge)",
+        "Cloudflare (DNS/proxy, Tunnels, Zero Trust Access)",
         "Tailscale",
         "Splunk SIEM",
         "MITRE ATT&CK"
@@ -300,6 +339,7 @@
       "keywords": [
         "Prometheus",
         "Grafana",
+        "node_exporter",
         "Alerting (Discord webhooks)"
       ]
     },
