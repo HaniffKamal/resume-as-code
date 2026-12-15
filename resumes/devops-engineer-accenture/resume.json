@@ -1,0 +1,253 @@
+{
+  "basics": {
+    "name": "Abdullah Haniff bin Kamal",
+    "label": "Research Officer | DevOps, Cloud & MLOps",
+    "email": "haniffkamal.abd@gmail.com",
+    "phone": "+6011-72216163",
+    "summary": "Research Officer with a Computer Engineering background, running containerised services on Linux and AWS. At MIMOS, packages GPU ML services into multi-stage Docker images and a health-gated, five-service Docker Compose stack for offline, air-gapped evaluation. Built AWS infrastructure as code with Terraform, keyless GitHub Actions CI/CD via OIDC, Ansible over SSM with no open SSH port, least-privilege IAM, Prometheus and Grafana alerting, and scheduled shutdowns to cut idle cost.",
+    "location": {
+      "city": "Seri Kembangan",
+      "region": "Selangor",
+      "countryCode": "MY"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "HaniffKamal",
+        "url": "https://github.com/HaniffKamal"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "haniff-kamal",
+        "url": "https://www.linkedin.com/in/haniff-kamal"
+      }
+    ]
+  },
+  "work": [
+    {
+      "company": "MIMOS Berhad",
+      "position": "Research Officer | Speech AI, LLM Integration & Audio Forensics",
+      "location": "Malaysia",
+      "startDate": "2026-04",
+      "highlights": [
+        "Engineered three multi-stage Docker images: a non-root CUDA PyTorch backend with healthchecks, an Nginx/React frontend and a detector.",
+        "Orchestrated a five-service Docker Compose stack over an isolated bridge network with CUDA GPU reservations and health-gated startup.",
+        "Enabled offline, air-gapped evaluation with Makefile automation to build, export and load pinned image tarballs without registry access.",
+        "Unified four ML models across three services into a single FastAPI pipeline, replacing separate detection, ASR and language tools.",
+        "Designed a versioned, schema-validated JSON response contract with per-stage latency and token-throughput telemetry.",
+        "Built a configuration-driven benchmarking suite (models × datasets) with automated GPU memory teardown, profiling and leaderboards.",
+        "Fine-tuned a pretrained ASR model on ~17 hours of Malay speech with LoRA (Unsloth + PEFT), cutting held-out WER from 17.5% to 8.1%.",
+        "Served a 4-bit quantised local LLM via Ollama in FastAPI to extract structured language intelligence with zero external cloud API calls.",
+        "Added hallucination guards and failure isolation: low-confidence transcripts never reach the LLM; LLM errors leave other results intact.",
+        "Benchmarked five ASR systems on 749 Malay utterances and selected one at ~7.4% WER and ~20x real-time on ~4 GB VRAM.",
+        "Integrated a fine-tuned anti-spoofing model with matched preprocessing, reaching ~99% accuracy and sub-1% EER on 10,000 files."
+      ]
+    },
+    {
+      "company": "Himex Sdn Bhd",
+      "position": "IT & System Support (Internship)",
+      "location": "Jasin, Melaka",
+      "startDate": "2024-07",
+      "endDate": "2024-09",
+      "highlights": [
+        "Installed, configured and tested networked CCTV and NVR systems across company premises, ensuring reliable network access.",
+        "Resolved hardware, software and network issues across staff workstations; wrote user guides and trained non-technical staff."
+      ]
+    },
+    {
+      "company": "Panasonic",
+      "position": "Internship Trainee",
+      "location": "Shah Alam, Selangor",
+      "startDate": "2021-10",
+      "endDate": "2022-01",
+      "highlights": [
+        "Helped senior technicians troubleshoot and repair HVAC production-line machinery, following safety and QA standards."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "AI Chatbot Platform: AWS DevOps, IaC & Observability",
+      "description": "Self-project. Live demo available on request (full stack deploys in about 5 minutes).",
+      "url": "https://github.com/HaniffKamal/ai-chatbot-devops",
+      "highlights": [
+        "Provisioned AWS with Terraform: 11 module blocks across 7 official AWS modules, on encrypted S3 remote state with native locking.",
+        "Designed a two-host VPC with security-group-to-security-group rules and no NAT Gateway or Elastic IPs, saving ~$32/month.",
+        "Cut idle cost with an EventBridge schedule that triggers an IAM-scoped Lambda to stop the app instance every night.",
+        "Built GitHub Actions CI publishing multi-stage Docker images to GHCR, with a /health check that gates each deployment.",
+        "Ran keyless CD: GitHub OIDC to AWS, 60-second EC2 Instance Connect keys and Ansible over SSM, with port 22 never opened.",
+        "Provisioned Prometheus and Grafana from Git with Ansible: 4 scrape jobs, a 12-panel dashboard and 3 alert rules routed to Discord."
+      ],
+      "keywords": [
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "GitHub Actions",
+        "Docker",
+        "GHCR",
+        "Lambda",
+        "EventBridge",
+        "Prometheus",
+        "Grafana",
+        "Cloudflare",
+        "Python"
+      ],
+      "endDate": "2026-12"
+    },
+    {
+      "name": "Bootcamp Final Project: AWS Infrastructure as Code, CI/CD & Monitoring",
+      "entity": "Infratify DevOps Bootcamp 2026 (Cohort 2)",
+      "description": "Infrastructure docs at <a href=\"https://docs.haniffkamal.my\">docs.haniffkamal.my</a>. Live demo available on request (full stack deploys in about 5 minutes).",
+      "url": "https://github.com/HaniffKamal/devops-bootcamp-project",
+      "highlights": [
+        "Built in Terraform a VPC with public/private subnets and NAT, three EC2 hosts, private ECR and OIDC roles; it renders the Ansible inventory.",
+        "Wrote four GitHub Actions workflows (lint and test CI, Terraform plan on PRs, build-push-deploy, Pages); five required checks gate main.",
+        "Automated releases: a push to main builds the image to ECR, then SSM Run Command triggers an idempotent Ansible deploy.",
+        "Applied least-privilege IAM per server; deploy role usable only from main, plan role read-only, secrets in SSM Parameter Store.",
+        "Ran Prometheus, Grafana and cloudflared on a private host; node_exporter open only to the monitor's /32, Grafana behind a Cloudflare Tunnel."
+      ],
+      "keywords": [
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "Docker",
+        "Amazon ECR",
+        "AWS SSM",
+        "GitHub Actions",
+        "Prometheus",
+        "Grafana"
+      ],
+      "endDate": "2026-12"
+    },
+    {
+      "name": "Security Operation Labs | Splunk & TryHackMe - SOC Level 1",
+      "description": "Self-project. Blue-team monitoring, SIEM triage, and incident response.",
+      "highlights": [
+        "Ingested and analyzed multi-source Windows, Linux, network and firewall telemetry in Splunk SIEM to detect anomalous authentication.",
+        "Triaged Tier-1 security alerts, mapped adversary TTPs to MITRE ATT&CK and wrote structured incident investigation reports."
+      ],
+      "keywords": [
+        "Splunk",
+        "SIEM",
+        "MITRE ATT&CK",
+        "Incident Response",
+        "TryHackMe"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Cloud (AWS)",
+      "keywords": [
+        "EC2",
+        "VPC",
+        "S3",
+        "ECR",
+        "IAM/OIDC",
+        "SSM",
+        "Lambda",
+        "EventBridge",
+        "Cost Optimization"
+      ]
+    },
+    {
+      "name": "Infrastructure as Code",
+      "keywords": [
+        "Terraform (official modules, S3 state locking)",
+        "Ansible (idempotent playbooks)"
+      ]
+    },
+    {
+      "name": "CI/CD",
+      "keywords": [
+        "GitHub Actions (OIDC, plan gates, required checks)",
+        "GHCR",
+        "Amazon ECR"
+      ]
+    },
+    {
+      "name": "Containers",
+      "keywords": [
+        "Docker (multi-stage, non-root, healthchecks)",
+        "Docker Compose (GPU, health-gated)",
+        "Nginx"
+      ]
+    },
+    {
+      "name": "Observability",
+      "keywords": [
+        "Prometheus",
+        "Grafana",
+        "node_exporter",
+        "Alerting"
+      ]
+    },
+    {
+      "name": "Security & Access",
+      "keywords": [
+        "Least-Privilege IAM",
+        "SSM Parameter Store",
+        "Cloudflare Tunnels & Zero Trust",
+        "Splunk SIEM"
+      ]
+    },
+    {
+      "name": "Linux & Scripting",
+      "keywords": [
+        "Linux",
+        "Bash",
+        "Python",
+        "Make",
+        "Git",
+        "FastAPI"
+      ]
+    },
+    {
+      "name": "Languages",
+      "keywords": [
+        "Malay (Native)",
+        "English (Fluent)"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "area": "Computer Engineering",
+      "studyType": "Bachelor of Computer Engineering (Hons.)",
+      "city": "Melaka",
+      "startDate": "2022-03",
+      "endDate": "2025-07"
+    },
+    {
+      "institution": "Universiti Teknikal Malaysia Melaka (UTeM)",
+      "area": "Electronic Engineering",
+      "studyType": "Diploma in Electronic Engineering",
+      "city": "Melaka",
+      "startDate": "2019-05",
+      "endDate": "2022-01"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Certificate of Completion – DevOps Bootcamp 2026 (Cohort 2)",
+      "issuer": "Infratify",
+      "date": "2026-12"
+    },
+    {
+      "name": "CompTIA SecurityX (CASP+)",
+      "issuer": "CompTIA",
+      "date": "2026-07"
+    },
+    {
+      "name": "Cisco Ethical Hacker",
+      "issuer": "Cisco",
+      "date": "2025-12"
+    },
+    {
+      "name": "Certificate of Completion – Certified in Cybersecurity (CC) Training",
+      "issuer": "ISC2",
+      "date": "2025-11"
+    }
+  ]
+}
