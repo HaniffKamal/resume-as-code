@@ -247,6 +247,7 @@
         "Ollama",
         "Local LLM Serving",
         "Groq",
+        "OpenAI API",
         "RAG Architecture",
         "ChromaDB",
         "ONNX Embeddings",
